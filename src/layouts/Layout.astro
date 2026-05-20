@@ -12,6 +12,8 @@ const { title,
         description = "En Consultoría Salqualis somos especialistas en acreditación sanitaria JCI (Joint Commision International) y gestión de Calidad. Ayudamos a tu centro sanitario a lograr la excelencia operativa"
                 } = Astro.props;
 const siteName = "Consultoría Salqualis";
+import '../styles/base.css';
+import { Image } from "astro:assets";
 ---
 
 <!doctype html>
@@ -40,7 +42,7 @@ const siteName = "Consultoría Salqualis";
         <meta name="google-site-verification" content="AUsQW3Mc0_TQYN431lsKAHBPfNvNHhcNUEUTLrrbefQ" />
         <slot name="header" />
 
-        <link rel="stylesheet" href="/styles/base.css?v=1.5" />
+        <!-- <link rel="stylesheet" href="/styles/base.css?v=1.5" /> -->
 
         <!-- FAVICON -->
         <link
@@ -65,12 +67,6 @@ const siteName = "Consultoría Salqualis";
         <meta property="og:site_name" content="Consultoría Salqualis" />
         <meta property="og:locale" content="es_ES" />
 
-        <!-- FUENTE -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-            rel="stylesheet"
-        />
         <ClientRouter />
     </head>
     <body>
@@ -80,11 +76,10 @@ const siteName = "Consultoría Salqualis";
                     href="/"
                     class="logo-img-desktop"
                     aria-label="Volver a Inicio"
-                    ><img
-                        src="/assets/logo-big.svg"
-                        alt="Logo Consultoría Salqualis"
-                        fetchpriority="high"
-                    /></a
+                    >
+                    <Image src="/assets/logo-big.png" 
+                    alt="" aria-hidden="true"
+                        loading="eager" fetchpriority="high" width={200} height={62} /></a
                 >
 
                 <a href="/" class="logo-img-mobile" aria-label="Volver a inicio"
@@ -298,6 +293,10 @@ const siteName = "Consultoría Salqualis";
                     grid-template-columns: 150px 1fr;
                     grid-template-rows: 1fr 100px;
 
+                    a img{
+                        width:96px;
+                        height:96px;
+                    }
                     .contact-details {
                         text-align: left;
                     }
@@ -320,8 +319,6 @@ const siteName = "Consultoría Salqualis";
                     }
 
                     p:nth-child(2) {
-                        column-count: 2;
-
                         ul {
                             margin-top: 0
                         }
@@ -352,11 +349,14 @@ const siteName = "Consultoría Salqualis";
 
                     .logo-img-desktop {
                         display: block;
-                        max-width: 200px;
                         margin-left: 20px;
                         position: absolute;
-                        top: 2px;
+                        top: 9px;
                         left: -7px;
+                        img{
+                            width:200px;
+                            height:62px;
+                        }
                     }
 
                     .logo-img-mobile {

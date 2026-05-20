@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
 ---
 
 <Layout title="Contacto"
@@ -9,7 +10,8 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
         <div>
             <article class="flex-adjust">
                 <div>
-                    <img src="/assets/office.webp?v=1.1" alt="" aria-hidden="true" />
+                    <Image src="/assets/salqualis-office.webp" alt="" aria-hidden="true" width={1212} height={864} widths={[400, 800, 1212]}
+                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1212px" />
                 </div>
 
                 <div>

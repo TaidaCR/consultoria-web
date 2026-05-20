@@ -1,7 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { paisesAcred } from "../data/accreditations.js";
-import Button from "../components/Button.astro"
+import Button from "../components/Button.astro";
+import { Image } from "astro:assets";
 ---
 
 <Layout title="Inicio">
@@ -386,8 +387,7 @@ import Button from "../components/Button.astro"
 
     /*  */
 </style>
-    <link rel="preload" href="/assets/doctor2.webp" as="image" slot="head" />
-    <link rel="stylesheet" slot="header" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="preload" href="/assets/doctor-salqualis-home.webp" as="image" slot="head" />
     <section class="jci-article">
         <div class="flex-adjust">
             <div class="img-container">
@@ -396,12 +396,10 @@ import Button from "../components/Button.astro"
                         Consultoría Salqualis: Expertos en Asesoría para la
                         Acreditación JCI
                     </h1>
-                    <img
-                        src="/assets/doctor2.webp"
-                        alt=""
-                        aria-hidden="true"
-                        fetchpriority="high"
-                    />
+                    <Image
+                        src="/assets/doctor-salqualis-home.webp" alt="" aria-hidden="true"
+                        loading="eager" fetchpriority="high" width={1264} height={842} widths={[400, 800, 1264]}
+                        sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1264px" />
                 </div>
             </div>
             <div class="text-container">
@@ -570,14 +568,13 @@ import Button from "../components/Button.astro"
                     propuesta tiene repercusión directa en los pacientes , por
                     lo que es fácil de asumir y comprender.
                 </p>
-                <img src="/assets/img10.webp" alt="" aria-hidden="true" />
+                <Image src="/assets/doctor-evaluacion-jci.webp" alt="" aria-hidden="true" width={1100} height={733} widths={[400, 800, 1100]}
+                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
             </div>
             <div class="fade-in-right">
-                <img
-                    src="/assets/img-corridor.webp"
-                    alt=""
-                    aria-hidden="true"
-                />
+                <Image
+                    src="/assets/hospital-team.webp" alt="" aria-hidden="true" width={1100} height={753} widths={[400, 800, 1100]}
+                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
 
                 <h2>¿Cuál es el papel de Salqualis?</h2>
                 <p>
@@ -609,6 +606,7 @@ import Button from "../components/Button.astro"
         <Button text="Solicita más información" href="/contact"/>
     </section>
 </Layout>
+    <link rel="stylesheet" slot="header" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../scripts/map.js?v=1.0"></script>
 <script>

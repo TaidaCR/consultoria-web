@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
 ---
 
 <Layout title="Acreditación JCI">
@@ -24,10 +25,9 @@ import Layout from "../layouts/Layout.astro";
                 </div>
 
                 <div>
-                    <img
-                        src="/assets/doctor.webp"
-                        alt="" fetchpriority="high"
-                    />
+                    <Image
+                        src="/assets/doctor-jci-accreditation.webp" alt="" fetchpriority="high" width={1200} height={800} widths={[400, 800, 1200]}
+                        sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1200px" />
                 </div>
             </div>
         </article>

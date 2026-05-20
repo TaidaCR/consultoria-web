@@ -1,13 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
+import { Image } from "astro:assets";
 ---
 
 <Layout title="Servicios"
 description="Descubre nuestros servicios de consultoría sanitaria: auditorías mock JCI, planes de calidad, optimización operativa y preparación para nuevas aperturas.">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" slot="header"/>
+    <link rel="preload" href="/assets/hospital-corridor.webp" as="image" slot="header" fetchpriority="high"/>
     <h1 class="sr-only">Servicios que ofrece Consultoría Salqualis</h1>
     <section class="servJCI-section">
+        <Image src="/assets/hospital-corridor.webp" alt="" aria-hidden="true" width={1905} height={1429} widths={[400, 800, 1200, 1905]} 
+        loading="eager" sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, (max-width: 1400px) 1200px, 1905px" class="bg-img" />
         <header>
             <h2>
                 Servicios de consultoría para la acreditación Joint Commission
@@ -174,11 +178,8 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                 </li>
             </ul>
             <div class="fade-in-right">
-                <img
-                    src="/assets/img-building.webp"
-                    alt=""
-                    aria-hidden="true"
-                />
+                <Image src="/assets/building-new-opening.webp" alt="" aria-hidden="true" width={850} height={1203} widths={[300, 600, 850]}
+                sizes="(max-width: 640px) 300px, (max-width: 1024px) 600px, 850px" />
             </div>
         </article>
     </section>
@@ -188,7 +189,8 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
         </header>
         <article class="flex-adjust">
             <div class="fade-in-left">
-                <img src="/assets/laptop.webp" alt="" aria-hidden="true" />
+                <Image src="/assets/salqualis-laptop.webp" alt="" aria-hidden="true" width={1213} height={864} widths={[400, 800, 1213]}
+                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1213px" />
             </div>
             <ul class="list-icon fade-in-right">
                 <li>
@@ -255,11 +257,8 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                 </li>
             </ul>
             <div class="fade-in-right">
-                <img
-                    src="/assets/estetoscopio.webp"
-                    alt=""
-                    aria-hidden="true"
-                />
+                <Image src="/assets/estetoscopio.webp" alt="" aria-hidden="true" width={1100} height={733} widths={[400, 800, 1100]}
+                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
             </div>
         </article>
         <Button text="Conoce a nuestro equipo" href="/team"/>
@@ -268,7 +267,8 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
         <header><h2>Servicio de codificación clínica</h2></header>
         <article class="flex-adjust">
             <div class="fade-in-left">
-                <img src="/assets/document.webp" alt="" aria-hidden="true" />
+                <Image src="/assets/clinical-codification.webp" alt="" aria-hidden="true" width={1600} height={1066} widths={[400, 800, 1200, 1600]}
+                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, (max-width: 1400px) 1200px, 1600px" />
             </div>
             <ul class="fade-in-right">
                 <li>
@@ -298,6 +298,9 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 </Layout>
 
 <style>
+    section article{
+        font-size:18px;
+    }
     .servOpening-section {
         h2 {
             text-align: center;
@@ -316,6 +319,7 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                     width: 100%;
                     object-fit: cover;
                     height: 400px;
+                    max-height: 490px;
                 }
             }
         }
@@ -336,10 +340,14 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 
     .servJCI-section {
         position: relative;
-        background-image: url(/assets/hospital-corridor.webp);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: cover;
+
+        .bg-img{
+            position:absolute;
+            border-radius:0;
+            width:100%;
+            height:100%;
+            object-fit: cover;
+        }
 
         header {
             max-width: var(--max-width-main);

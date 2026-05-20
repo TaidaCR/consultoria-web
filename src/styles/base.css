@@ -1,9 +1,41 @@
+@font-face {
+    font-family: 'Montserrat';
+    src: url("/fonts/Montserrat-Regular.woff2") format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("/fonts/Montserrat-Medium.woff2") format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("/fonts/Montserrat-SemiBold.woff2") format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url("/fonts/PlayfairDisplay-Bold.woff2") format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --primary-color: #c7d6d8;
     --secondary-color: #9dbac4;
     --color-dark: #4b6d83;
-    --primary-font: Montserrat, sans-serif;
-    --primary-hightlight: 'Playfair Display', sans-serif;
+    --primary-font: 'Montserrat', sans-serif;
+    --primary-hightlight: 'Playfair Display', serif;
     --max-width-main: 1100px;
 }
 
