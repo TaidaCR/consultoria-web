@@ -102,85 +102,6 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
     </section>
 </Layout>
 
-<script>
-    let lastFocusedElement: HTMLElement | null = null;
-
-    document.addEventListener("click", (e) => {
-        const target = e.target as HTMLElement;
-        const teamCardBtn = target.closest(".team-card-btn") as HTMLElement | null;
-        const backInfo = target.closest(".full-info");
-        const body = document.querySelector("body");
-
-        if(target.classList.contains("close-btn")){
-            const activeModal = target.closest(".modalover.active") as HTMLElement | null;
-            activeModal?.classList.remove("active");
-            activeModal?.setAttribute("inert", "");
-            body?.classList.remove("stop-scroll");
-            lastFocusedElement?.focus();
-            lastFocusedElement = null;
-        }else if (teamCardBtn || backInfo) {
-            const btn = teamCardBtn || target.closest(".team-card-btn") as HTMLElement;
-            const parentCard = btn?.closest(".team-card");
-            const cards = document.querySelectorAll(".team-card");
-            const cardIndex = Array.from(cards).indexOf(parentCard as HTMLElement);
-            const modal = document.querySelectorAll(".modalover")[cardIndex] as HTMLElement;
-            if (modal) {
-                modal.classList.add("active");
-                modal.removeAttribute("inert");
-                body?.classList.add("stop-scroll");
-                lastFocusedElement = btn;
-                setTimeout(() => {
-                    (modal.querySelector(".close-btn") as HTMLElement | null)?.focus();
-                }, 100);
-            }
-        }else{
-            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
-            if (activeModal) {
-                activeModal.classList.remove("active");
-                activeModal.setAttribute("inert", "");
-                body?.classList.remove("stop-scroll");
-                lastFocusedElement?.focus();
-                lastFocusedElement = null;
-            }
-        }
-    });
-
-    document.addEventListener("keydown", (e) => {
-        const body = document.querySelector("body");
-        if (e.key === "Tab") {
-            const activeModal = document.querySelector(".modalover.active");
-            if (!activeModal) return;
-
-            const focusable = activeModal.querySelectorAll<HTMLElement>(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-            );
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last?.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first?.focus();
-            }
-        }
-
-        if (e.key === "Escape") {
-            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
-            if (activeModal) {
-                activeModal.classList.remove("active");
-                activeModal.setAttribute("inert", "");
-                body?.classList.remove("stop-scroll");
-                lastFocusedElement?.focus();
-                lastFocusedElement = null;
-            }
-        }
-
-
-    });
-</script>
-
 <style>
 .team-section {
     text-align: center;
@@ -604,3 +525,82 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
     }
 }
 </style>
+
+<script>
+    let lastFocusedElement: HTMLElement | null = null;
+
+    document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        const teamCardBtn = target.closest(".team-card-btn") as HTMLElement | null;
+        const backInfo = target.closest(".full-info");
+        const body = document.querySelector("body");
+
+        if(target.classList.contains("close-btn")){
+            const activeModal = target.closest(".modalover.active") as HTMLElement | null;
+            activeModal?.classList.remove("active");
+            activeModal?.setAttribute("inert", "");
+            body?.classList.remove("stop-scroll");
+            lastFocusedElement?.focus();
+            lastFocusedElement = null;
+        }else if (teamCardBtn || backInfo) {
+            const btn = teamCardBtn || target.closest(".team-card-btn") as HTMLElement;
+            const parentCard = btn?.closest(".team-card");
+            const cards = document.querySelectorAll(".team-card");
+            const cardIndex = Array.from(cards).indexOf(parentCard as HTMLElement);
+            const modal = document.querySelectorAll(".modalover")[cardIndex] as HTMLElement;
+            if (modal) {
+                modal.classList.add("active");
+                modal.removeAttribute("inert");
+                body?.classList.add("stop-scroll");
+                lastFocusedElement = btn;
+                setTimeout(() => {
+                    (modal.querySelector(".close-btn") as HTMLElement | null)?.focus();
+                }, 100);
+            }
+        }else{
+            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
+            if (activeModal) {
+                activeModal.classList.remove("active");
+                activeModal.setAttribute("inert", "");
+                body?.classList.remove("stop-scroll");
+                lastFocusedElement?.focus();
+                lastFocusedElement = null;
+            }
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        const body = document.querySelector("body");
+        if (e.key === "Tab") {
+            const activeModal = document.querySelector(".modalover.active");
+            if (!activeModal) return;
+
+            const focusable = activeModal.querySelectorAll<HTMLElement>(
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+            );
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last?.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first?.focus();
+            }
+        }
+
+        if (e.key === "Escape") {
+            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
+            if (activeModal) {
+                activeModal.classList.remove("active");
+                activeModal.setAttribute("inert", "");
+                body?.classList.remove("stop-scroll");
+                lastFocusedElement?.focus();
+                lastFocusedElement = null;
+            }
+        }
+
+
+    });
+</script>
