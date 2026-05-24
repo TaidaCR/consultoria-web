@@ -281,10 +281,6 @@ description="Descubre nuestros servicios de consultoría sanitaria: praparación
 
 <style>
     .servOpening-section {
-        h2 {
-            text-align: center;
-        }
-
         article {
             div {
                 position: relative;
@@ -328,10 +324,6 @@ description="Descubre nuestros servicios de consultoría sanitaria: praparación
             max-width: var(--max-width-main);
             z-index: 3;
             position: relative;
-
-            h2 {
-                text-align: center;
-            }
         }
 
         &:after {
@@ -527,7 +519,24 @@ description="Descubre nuestros servicios de consultoría sanitaria: praparación
             }
         }
     }
-</style>
+    .servOpening-section header h2,
+    .servCons-section header h2,
+    .servForm-section header h2,
+    .servCod-section header h2,
+    .servJCI-section header h2 {
+        text-align: left;
+    }
+
+    @media (min-width: 475px) {
+        .servOpening-section header h2,
+        .servCons-section header h2,
+        .servForm-section header h2,
+        .servCod-section header h2,
+        .servJCI-section header h2 {
+            text-align: center;
+        }
+    }
+    </style>
 
 <script>
     import Swiper from "swiper";
