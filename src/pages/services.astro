@@ -2,11 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/Button.astro";
 import { Image } from "astro:assets";
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 ---
 
 <Layout title="Servicios"
 description="Descubre nuestros servicios de consultoría sanitaria: auditorías mock JCI, planes de calidad, optimización operativa y preparación para nuevas aperturas.">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" slot="header"/>
     <link rel="preload" href="/assets/hospital-corridor.webp" as="image" slot="header" fetchpriority="high"/>
     <h1 class="sr-only">Servicios que ofrece Consultoría Salqualis</h1>
     <section class="servJCI-section">
@@ -47,7 +49,7 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 
                         <article class="swiper-slide">
                             <span>02</span>
-                            <h3>Auditoría Simulada Inicial (Mock Survey)</h3>
+                            <h3>Auditoría Simulada Inicial (<span lang="en">Mock Survey</span>)</h3>
                             <p>
                                 Realizamos un diagnóstico inicial con la
                                 metodología exacta de JCI (trazadores clínicos y
@@ -70,7 +72,7 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 
                         <article class="swiper-slide">
                             <span>04</span>
-                            <h3>Auditoría Simulada final (Mock Survey)</h3>
+                            <h3>Auditoría Simulada final (<span lang="en">Mock Survey</span>)</h3>
                             <p>
                                 Realizamos una auditoria simulada cerca de la
                                 fecha de la visita de acreditación para conocer
@@ -118,36 +120,16 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                     </div>
                     <div class="swiper-pagination"></div>
                 </div>
-                <div class="swiper-button-next">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="800px"
-                        height="800px"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                    >
-                        <path
-                            fill-rule="evenodd"
-                            clip-rule="evenodd"
-                            d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM11.2929 8.70711C10.9024 8.31658 10.9024 7.68342 11.2929 7.29289C11.6834 6.90237 12.3166 6.90237 12.7071 7.29289L16.7071 11.2929C17.0976 11.6834 17.0976 12.3166 16.7071 12.7071L12.7071 16.7071C12.3166 17.0976 11.6834 17.0976 11.2929 16.7071C10.9024 16.3166 10.9024 15.6834 11.2929 15.2929L13.5858 13H8C7.44772 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11H13.5858L11.2929 8.70711Z"
-                            fill="#0F1729"></path>
+                <button aria-label="Ver diapositiva siguiente" class="swiper-button-next">
+                    <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 19.9201L8.47997 13.4001C7.70997 12.6301 7.70997 11.3701 8.47997 10.6001L15 4.08008" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                </div>
-                <div class="swiper-button-prev">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="800px"
-                        height="800px"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                    >
-                        <path
-                            fill-rule="evenodd"
-                            clip-rule="evenodd"
-                            d="M12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM11.2929 8.70711C10.9024 8.31658 10.9024 7.68342 11.2929 7.29289C11.6834 6.90237 12.3166 6.90237 12.7071 7.29289L16.7071 11.2929C17.0976 11.6834 17.0976 12.3166 16.7071 12.7071L12.7071 16.7071C12.3166 17.0976 11.6834 17.0976 11.2929 16.7071C10.9024 16.3166 10.9024 15.6834 11.2929 15.2929L13.5858 13H8C7.44772 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11H13.5858L11.2929 8.70711Z"
-                            fill="#0F1729"></path>
+                </button>
+                <button aria-label="Ver diapositiva anterior" class="swiper-button-prev">
+                   <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 19.9201L8.47997 13.4001C7.70997 12.6301 7.70997 11.3701 8.47997 10.6001L15 4.08008" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                </div>
+                </button>
             </div>
         </div>
     </section>
@@ -298,9 +280,6 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 </Layout>
 
 <style>
-    section article{
-        font-size:18px;
-    }
     .servOpening-section {
         h2 {
             text-align: center;
@@ -379,7 +358,7 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 
             > div {
                 max-width: 960px;
-                width: 80%;
+                width: 90%;
                 position: relative;
             }
 
@@ -393,6 +372,13 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
             .swiper-button-prev {
                 width: 40px;
                 height: 40px;
+                transform: rotate(180deg);
+                border: none;
+                background-color: transparent;
+
+                svg{
+                    fill:transparent;
+                }
             }
 
             .swiper-button-next{
@@ -429,26 +415,22 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
 
             .swiper-slide {
                 width: 850px;
-                background-color: #5a7388de;
+                background-color: #8396a1b5;
                 border-radius: 10px;
-                padding: 20px;
+                padding: 20px 10px;
                 box-sizing: border-box;
-                height: 270px;
+                height: 330px;
                 display: flex;
                 flex-direction: column;
                 text-align: center;
                 justify-content: center;
 
                 h3 {
-                    font-size: 18px;
+                    font-size: 22px;
                     margin: 0px;
                 }
 
-                p {
-                    font-size: 15px;
-                }
-
-                span {
+                > span {
                     color: #ffffffd9;
                     font-weight: bold;
                     font-size: 30px;
@@ -472,7 +454,7 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                 img {
                     z-index: 1;
                     position: absolute;
-                    top: 19px;
+                    top: 30px;
                     width: 70px;
                 }
 
@@ -481,8 +463,8 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                     top: 50%;
                     left: 50%;
                     transform: translate(-50%, -50%);
-                    width: 230px;
-                    height: 230px;
+                    width: 280px;
+                    height: 280px;
                     background-color: #2e6569;
                     z-index: 1;
                     border-radius: 50%;
@@ -491,9 +473,9 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                 p {
                     z-index: 23;
                     position: relative;
-                    max-width: 195px;
+                    max-width: 215px;
                     color: white;
-                    font-size: 12px;
+                    margin:5px;
                 }
             }
         }
@@ -520,12 +502,16 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
                 }
 
                 >div{
-                    width:250px;
+                    width:350px;
                     height:250px;
                 }
 
                 img{
                     top:5px;
+                }
+
+                p{
+                    max-width:300px;
                 }
             }
         }
@@ -544,8 +530,6 @@ description="Descubre nuestros servicios de consultoría sanitaria: auditorías 
     }
 </style>
 
-<!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
-></script> -->
 <script>
     import Swiper from "swiper";
     import { Navigation, Pagination } from "swiper/modules";

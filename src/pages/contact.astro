@@ -15,22 +15,24 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
                 </div>
 
                 <div>
-                    <h3>Sede oficial en Málaga, España</h3>
+                    <h2>Sede oficial en Málaga, España</h2>
                     <p>Puedes contactarnos directamente a través de:</p>
-                    <div class="contact-div">
-                        <div>
+                    <ul class="contact-div">
+                        <li>
                             <a href="mailto:consultoriasalqualis@gmail.com">
                                 <img
                                     src="/assets/icon/email.svg"
                                     alt=""
                                     aria-hidden="true"
                                 /><span>
-                                    Nuestro e-mail corporativo 
+                                    Nuestro e-mail corporativo </br>
                                     <strong
                                         >consultoriasalqualis@gmail.com</strong
                                     ></span
                                 >
                             </a>
+                        </li>
+                        <li>
                             <a href="tel:+34672485403">
                                 <img
                                     src="/assets/icon/phone.svg"
@@ -41,8 +43,8 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
                                     <strong>+34 672 48 54 03</strong></span
                                 >
                             </a>
-                        </div>
-                    </div>
+                        </li>
+                    </ul>
                     <p>
                         ¿Listo para alcanzar el Sello Dorado? Hablemos hoy mismo
                         sobre su proyecto de acreditación y resolvamos todas sus
@@ -77,7 +79,7 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
                 text-align: center;
             }
 
-            h3 {
+            h2 {
                 font-family: 'Montserrat';
                 font-size: 24px;
                 color: var(--color-dark);
@@ -86,54 +88,62 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
             }
 
             .contact-div {
-                > div {
+                list-style: none;
+                padding: 0;
+                display: flex;
+                gap: 20px;
+                flex-direction: column;
+
+                li {
+                    flex: 1;
                     display: flex;
-                    gap: 20px;
+                }
+
+                a {
+                    display: flex;
+                    flex: 1 1 0;
+                    gap: 10px;
+                    align-items: center;
                     flex-direction: column;
-
-                    a {
-                        display: flex;
-                        flex: 1 1 0;
-                        gap: 10px;
-                        align-items: center;
-                        flex-direction: column;
-                        background-color: #f3f3f3;
-                        padding: 30px 10px;
-                        border-radius: 10px;
-                        font-size: 13px;
-
-                        span {
-                            color: black;
-                            font-weight: 400;
-                            text-align: center;
+                    background-color: #f3f3f3;
+                    padding: 30px 10px;
+                    border-radius: 10px;
+                    span {
+                        color: black;
+                        font-weight: 400;
+                        text-align: center;
+                        font-size: 17px;
+                        
+                        strong{
+                                word-break: break-all;
                         }
+                    }
 
-                        img {
-                            width: 70px;
-                            height: 70px;
-                        }
+                    img {
+                        width: 70px;
+                        height: 70px;
+                    }
 
-                        &:hover {
-                            background-color: #eae8e8;
-                            box-shadow: 0px 0px 5px #cccccc;
-                        }
+                    &:hover {
+                        background-color: #eae8e8;
+                        box-shadow: 0px 0px 5px #cccccc;
                     }
                 }
             }
+        }
 
-            article {
+        article {
+            display: flex;
+            background-color: white;
+            border-radius: 5px;
+            padding: 30px;
+            box-sizing: border-box;
+            flex-direction: column-reverse;
+
+            > * {
+                justify-content: space-around;
                 display: flex;
-                background-color: white;
-                border-radius: 5px;
-                padding: 30px;
-                box-sizing: border-box;
-                flex-direction: column-reverse;
-
-                > * {
-                    justify-content: space-around;
-                    display: flex;
-                    flex-direction: column;
-                }
+                flex-direction: column;
             }
         }
     }
@@ -142,9 +152,7 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
         .contact-section > div {
             .flex-adjust {
                 .contact-div{
-                    > div{
-                        flex-direction:row;
-                    }
+                    flex-direction:row;
                 }
             }
         }
@@ -152,7 +160,7 @@ description="¿Listo para alcanzar el Sello Dorado? Contacta con Consultoría Sa
 
     @media (min-width: 768px) {
         .contact-section > div {
-            .contact-div > div {
+            .contact-div {
                 flex-direction: row;
             }
 

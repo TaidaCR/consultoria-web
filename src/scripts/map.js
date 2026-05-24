@@ -186,7 +186,7 @@ document.addEventListener('astro:page-load', () => {
                 .bindPopup(`
                 <p class="map__nombreHosp"><strong>${hosp.nombre}</strong></p>
                 ${hosp.url
-                        ? `<a class="map__hospLink" href="${hosp.url}" target="_blank" rel="noopener noreferrer">Visitar sitio web</a>`
+                        ? `<a class="map__hospLink" href="${hosp.url}" target="_blank" rel="noopener noreferrer" aria-label="Visitar sitio web (se abre en nueva ventana)">Visitar sitio web</a>`
                         : ''
                     }
             `);

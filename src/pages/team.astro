@@ -15,10 +15,10 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
             <div class="team-grid" role="list">
                 {
                     team.map((member, key) => (
-                        <article class={`team-card img-${key+1} ${member == team[0] ? 'accent' : ''}`} tabindex="0" role="button" aria-haspopup="dialog">
+                        <article class={`team-card img-${key+1} ${member == team[0] ? 'accent' : ''}`}>
 
                                     <div class="img-container">
-                                        <img src={member.image} alt={member.name} fetchpriority="high" />
+                                        <img src={member.image} alt="" fetchpriority="high" />
                                     </div>
                                     <div class="text-container">
                                         <h2>
@@ -33,19 +33,31 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
                                             </p>
                                         ) : ""
                                         }
-
+                                        <button class="team-card-btn" aria-haspopup="dialog"
+                                                aria-label={`Ver CV completo de ${member.name}`}>
+                                            <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter">
+                                                <line x1="5.99" y1="12" x2="6" y2="12" stroke-linecap="round" stroke-width="2"/>
+                                                <line x1="11.99" y1="12" x2="12" y2="12" stroke-linecap="round" stroke-width="2"/>
+                                                <line x1="17.99" y1="12" x2="18" y2="12" stroke-linecap="round" stroke-width="2"/>
+                                            </svg>
+                                        </button>
 
                             </div>
                         </article>
-                        <div class="modalover" role="dialog" aria-modal="true" aria-label={`Información de ${member.name}`}>
-                            <div class="full-info" role="listitem">
+                    ))
+                }
+            </div>
+            <div class="modals-container">
+                {
+                    team.map((member, key) => (
+                        <div class="modalover" role="dialog" aria-modal="true" aria-label={`Información de ${member.name}`} inert>
+                            <div class="full-info">
                                 <button class="close-btn" aria-label="Cerrar ventana">x</button>
                                 <div class="member-main-info">
                                     <div class="img-container">
-                                        <img src={member.image} alt={member.name} />
+                                        <img src={member.image} alt="" />
                                         </div>
-                                         <h2>
-                                           {member.name}
+                                        <h2>
                                         </h2>
                                         <p class="role">
                                             <strong>{member.role}</strong>
@@ -95,28 +107,37 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
 
     document.addEventListener("click", (e) => {
         const target = e.target as HTMLElement;
-        const teamCard = target.closest(".team-card") as HTMLElement | null;
+        const teamCardBtn = target.closest(".team-card-btn") as HTMLElement | null;
         const backInfo = target.closest(".full-info");
         const body = document.querySelector("body");
 
         if(target.classList.contains("close-btn")){
-            const activeModal = target.closest(".modalover.active");
+            const activeModal = target.closest(".modalover.active") as HTMLElement | null;
             activeModal?.classList.remove("active");
+            activeModal?.setAttribute("inert", "");
             body?.classList.remove("stop-scroll");
             lastFocusedElement?.focus();
             lastFocusedElement = null;
-        }else if (teamCard || backInfo) {
-            const modal = teamCard?.nextElementSibling;
-            modal?.classList.add("active");
-            body?.classList.add("stop-scroll");
-            lastFocusedElement = teamCard;
-            setTimeout(() => {
-                (modal?.querySelector(".close-btn") as HTMLElement | null)?.focus();
-            }, 100);
+        }else if (teamCardBtn || backInfo) {
+            const btn = teamCardBtn || target.closest(".team-card-btn") as HTMLElement;
+            const parentCard = btn?.closest(".team-card");
+            const cards = document.querySelectorAll(".team-card");
+            const cardIndex = Array.from(cards).indexOf(parentCard as HTMLElement);
+            const modal = document.querySelectorAll(".modalover")[cardIndex] as HTMLElement;
+            if (modal) {
+                modal.classList.add("active");
+                modal.removeAttribute("inert");
+                body?.classList.add("stop-scroll");
+                lastFocusedElement = btn;
+                setTimeout(() => {
+                    (modal.querySelector(".close-btn") as HTMLElement | null)?.focus();
+                }, 100);
+            }
         }else{
-            const activeModal = document.querySelector(".modalover.active");
+            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
             if (activeModal) {
                 activeModal.classList.remove("active");
+                activeModal.setAttribute("inert", "");
                 body?.classList.remove("stop-scroll");
                 lastFocusedElement?.focus();
                 lastFocusedElement = null;
@@ -146,23 +167,17 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
         }
 
         if (e.key === "Escape") {
-            const activeModal = document.querySelector(".modalover.active");
+            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
             if (activeModal) {
                 activeModal.classList.remove("active");
+                activeModal.setAttribute("inert", "");
                 body?.classList.remove("stop-scroll");
                 lastFocusedElement?.focus();
                 lastFocusedElement = null;
             }
         }
 
-        if (e.key === "Enter" || e.key === " "){
-            const target = e.target as HTMLElement;
-            if (target.classList.contains("team-card")){
-                target.nextElementSibling?.classList.add('active');
-                lastFocusedElement = target;
-                body?.classList.add("stop-scroll");
-            }
-        }
+
     });
 </script>
 
@@ -180,7 +195,7 @@ body.stop-scroll{
         background-image: url(/assets/bg-team.svg);
         background-size: contain;
         width: 100%;
-        height: 100%;
+        height: 100dvh;
         position: absolute;
         z-index: -1;
     }
@@ -194,7 +209,7 @@ body.stop-scroll{
         width: 100%;
 
         .team-card {
-            cursor: pointer;
+            position: relative;
             background-color: var(--primary-color);
             border-radius: 10px;
             box-shadow: rgb(0 0 0 / 24%) 0px 3px 8px;
@@ -222,19 +237,28 @@ body.stop-scroll{
                     display: flex;
                     flex-direction: column;
                     justify-content: center;
+
+                    .team-card-btn:hover{
+                        background-color: #83a5b1;
+                    }
+
+                    p:first-of-type{
+                        display:none;
+                    }
+
+                    p{
+                        padding-bottom:25px;
+                    }
                 }
             }
             
             .img-container {
-                /* padding: 40px 40px 0px 40px; */
                 height:300px;
-                /* overflow:hidden; */
                 border-radius:13px;
                 justify-self: center;
                 margin: 40px auto 0;
                 width:250px;
                 img{
-                    /* aspect-ratio: 1 / 1.1; */
                     object-fit: cover;
                     height: 100%;
                     width:100%;
@@ -261,7 +285,7 @@ body.stop-scroll{
             }
 
             .text-container{
-                padding: 0 15px 15px;
+                padding: 0 15px 30px;
                 img{
                     width: 25px;
                 }
@@ -270,20 +294,46 @@ body.stop-scroll{
                     margin-top:5px;
                 }
             }
+
+            .team-card-btn {
+                position: absolute;
+                bottom: 5px;
+                right: 5px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: none;
+                border: none;
+                cursor: pointer;
+                border-radius: 8px;
+                color: var(--color-dark);
+                transition: background-color 0.2s ease;
+
+                &:hover,
+                &:focus-visible {
+                    background-color: #a9bfc2;
+                }
+
+                &:focus-visible {
+                    outline: 2px solid var(--secondary-color);
+                    outline-offset: 2px;
+                }
+
+                svg {
+                    width: 40px;
+                    height: 40px;
+                }
+            }
         }
     }
 
     .modalover{
         visibility:hidden;
-        width:0;
-        height:0;
-        background-color: transparent;
         opacity:0;
         transition: opacity 0.2s ease, visibility 0.3s;
         position: fixed;
 
         .full-info{
-            font-size:16px;
             max-width:0;
             max-height:0;
             flex-direction: column;
@@ -313,12 +363,13 @@ body.stop-scroll{
 
                 .img-container{
                     height: 40%;
-                    img{
-                        /* width:100%; */
-                        /* height:100%; */
-                        object-fit: cover;
-                        max-width:350px;
+                        max-width:250px;
                         aspect-ratio: 1 / 1.3;
+                    img{
+                        width:100%; 
+                        height:100%;
+                        object-fit: cover;
+                        
                     }
                 }
 
@@ -405,7 +456,6 @@ body.stop-scroll{
         .team-grid {
             grid-template-columns: repeat(2, minmax(200px, 1fr));
             gap:15px;
-            /* grid-auto-rows: 1fr; */
 
             .team-card{
                 .img-container{
@@ -438,7 +488,7 @@ body.stop-scroll{
 
                 .text-container{
                     width:50%;
-                    padding: 0px 20px 20px 20px;
+                    padding: 10px;
                     display: flex;
                     flex-direction: column;
                     justify-content: center;
@@ -502,7 +552,6 @@ body.stop-scroll{
                     top: 10px;
                     cursor: pointer;
                     background-color: white;
-                    /* box-shadow: 0px 0px 3px 0px #bfbfbf; */
                 
                 }
             }
@@ -541,18 +590,14 @@ body.stop-scroll{
                     }
                 }
             }
+        }
 
-            .modalover{
-                .full-info{
-                    .member-main-info{
-                        width:40%;
-                    }
-                }
+        .modalover .full-info .member-main-info{
+            width:40%;
+        }
 
-                .member-cv{
-                    width:60%;
-                }
-            }
+        .modalover .member-cv{
+            width:60%;
         }
     }
 }

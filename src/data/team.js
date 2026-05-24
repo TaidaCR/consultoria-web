@@ -4,7 +4,7 @@ export const team = [
         role: "Director Consultoría",
         image: "/assets/team/JGarcia.webp",
         icon: "/assets/icon/stethoscope.svg",
-        description: "Socio fundador y Director de Consultoría Saquialis. Médico, surveyor de JCI desde hace 25 años. Ha realizado labores de consultoría en mas de 100 establecimientos de salud.",
+        description: "Socio fundador y Director de Consultoría Saqualis. Médico, surveyor de JCI desde hace 25 años. Ha realizado labores de consultoría en mas de 100 establecimientos de salud.",
         cvdestacado: [
             "Licenciado en Medicina. Universidad de Granada",
             "Consultor y Surveyor Senior, Joint Commission International FAD",

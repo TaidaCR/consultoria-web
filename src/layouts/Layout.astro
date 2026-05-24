@@ -42,8 +42,6 @@ import { Image } from "astro:assets";
         <meta name="google-site-verification" content="AUsQW3Mc0_TQYN431lsKAHBPfNvNHhcNUEUTLrrbefQ" />
         <slot name="header" />
 
-        <!-- <link rel="stylesheet" href="/styles/base.css?v=1.5" /> -->
-
         <!-- FAVICON -->
         <link
             rel="icon"
@@ -71,7 +69,8 @@ import { Image } from "astro:assets";
     </head>
     <body>
         <header>
-            <nav class="nav-bar" aria-label="Barra de navegación principal">
+            <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+            <nav class="nav-bar" aria-label="Barra principal">
                 <a
                     href="/"
                     class="logo-img-desktop"
@@ -89,16 +88,11 @@ import { Image } from "astro:assets";
                         fetchpriority="high"
                     /></a
                 >
-                <label for="burguer-menu" class="burger-label" aria-label="Abrir menú de navegación"
-                    ><img
-                        src="/assets/icon/burger-menu.svg"
-                        alt=""
-                        aria-hidden="true"
-                        fetchpriority="high"
-                    /></label
-                >
-                <input type="checkbox" id="burguer-menu" />
-                <ul>
+                <button class="burger-btn" aria-label="Abrir menú de navegación"
+                        aria-expanded="false" aria-controls="nav-menu">
+                    <img src="/assets/icon/burger-menu.svg" alt="" aria-hidden="true" fetchpriority="high" />
+                </button>
+                <ul id="nav-menu">
                     <li>
                         <a class="nav-link active" href="/">Inicio</a>
                     </li>
@@ -115,7 +109,7 @@ import { Image } from "astro:assets";
             </nav>
         </header>
 
-        <main>
+        <main id="main-content">
             <slot />
         </main>
 
@@ -129,7 +123,7 @@ import { Image } from "astro:assets";
                 >
 
                 <div>
-                    <nav>
+                    <nav aria-label="Enlaces del pie de página">
                         <ul>
                             <li>
                                 <a href="/">Inicio</a>
@@ -173,7 +167,7 @@ import { Image } from "astro:assets";
                         JCI.
                         <br />
                         Salqualis es una consultora independiente. Joint Commission
-                        International® y el Gold Seal of Approval® son marcas registradas
+                        International® y el <span lang="en">Gold Seal of Approval®</span> son marcas registradas
                         propiedad de Joint Commission Resources, Inc.
                     </p>
                 </div>
@@ -221,16 +215,15 @@ import { Image } from "astro:assets";
                         height: 62px;
                     }
 
-                    #burguer-menu {
-                        display: none;
-                    }
-
-                    .burger-label {
+                    .burger-btn {
                         display: block;
                         cursor: pointer;
                         transition: ease .5s;
                         width: 40px;
                         height: 40px;
+                        background: none;
+                        border: none;
+                        padding: 0;
 
                         &.turnRound {
                             transform: rotate(90deg);
@@ -264,7 +257,7 @@ import { Image } from "astro:assets";
                         }
                     }
 
-                    input:checked + ul {
+                    .burger-btn[aria-expanded="true"] + ul {
                         display: flex;
                     }
                 }
@@ -363,8 +356,7 @@ import { Image } from "astro:assets";
                         display: none;
                     }
 
-                    #burguer-menu,
-                    .burger-label {
+                    .burger-btn {
                         display: none;
                     }
 
@@ -389,39 +381,51 @@ import { Image } from "astro:assets";
         <script>
             //burger menu
             document.addEventListener("astro:page-load", () => {
-                const burgerLabel = document.querySelector(".burger-label");
-                const burgerInput = document.getElementById("burguer-menu");
+                const burgerBtn = document.querySelector(".burger-btn");
+                const navMenu = document.querySelector("#nav-menu");
 
-                burgerInput?.addEventListener("click", (e) => {
-                    console.log(e.target);
-                    if (!burgerLabel?.classList.contains("turnRound")) {
-                        burgerLabel?.classList.add("turnRound");
-                        console.log("añadido turnround");
-                    } else {
-                        burgerLabel?.classList.remove("turnRound");
-                        console.log("eliminada turnround");
+                burgerBtn?.addEventListener("click", () => {
+                    const isOpen = burgerBtn.getAttribute("aria-expanded") === "true";
+                    burgerBtn.setAttribute("aria-expanded", String(!isOpen));
+                    burgerBtn.classList.toggle("turnRound");
+                    burgerBtn.setAttribute("aria-label",
+                        isOpen ? "Abrir menú de navegación" : "Cerrar menú de navegación");
+                });
+
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") {
+                        burgerBtn?.setAttribute("aria-expanded", "false");
+                        burgerBtn?.classList.remove("turnRound");
+                        burgerBtn?.setAttribute("aria-label", "Abrir menú de navegación");
+                    }
+                });
+
+                navMenu?.addEventListener("click", (e) => {
+                    const target = e.target as HTMLElement;
+                    if (target.tagName === "A" && window.innerWidth < 992) {
+                        burgerBtn?.setAttribute("aria-expanded", "false");
+                        burgerBtn?.classList.remove("turnRound");
+                        burgerBtn?.setAttribute("aria-label", "Abrir menú de navegación");
                     }
                 });
             });
 
             //nav-link active
             document.addEventListener("astro:page-load", () => {
+                
                 const currentPage = window.location.pathname;
-                console.log(currentPage);
-
                 const navLinksPath = document.querySelectorAll(".nav-link");
 
                 navLinksPath.forEach((link) => {
                     const linkPath = link.getAttribute("href");
-                    console.log("LinkPath:", linkPath);
 
                     link.classList.remove("active");
+                    link.removeAttribute("aria-current");
 
                     if (linkPath === currentPage) {
                         link.classList.add("active");
+                        link.setAttribute("aria-current", "page");
                     }
-
-                    console.log("CurrentPage;", currentPage);
                 });
             });
         </script>
