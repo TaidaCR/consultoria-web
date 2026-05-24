@@ -15,7 +15,7 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
             <div class="team-grid" role="list">
                 {
                     team.map((member, key) => (
-                        <article class={`team-card img-${key+1} ${member == team[0] ? 'accent' : ''}`}>
+                        <article class={`team-card img-${key+1} ${member == team[0] ? 'accent' : ''}`} role="listitem">
 
                                     <div class="img-container">
                                         <img src={member.image} alt="" fetchpriority="high" />

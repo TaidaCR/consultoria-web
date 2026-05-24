@@ -1,4 +1,5 @@
 //MAPA
+import L from 'leaflet';
 document.addEventListener('astro:page-load', () => {
     const mapContainer = document.getElementById('map');
     let zoom = 3;

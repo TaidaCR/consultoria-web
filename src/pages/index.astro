@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { paisesAcred } from "../data/accreditations.js";
 import Button from "../components/Button.astro";
 import { Image } from "astro:assets";
+import 'leaflet/dist/leaflet.css';
 ---
 
 <Layout title="Inicio">
@@ -126,6 +127,7 @@ import { Image } from "astro:assets";
             text-align: left;
             font-family: var(--primary-font);
             font-size: inherit;
+            color:black;
 
             &:hover {
                 background: var(--secondary-color);
@@ -172,7 +174,9 @@ import { Image } from "astro:assets";
 
             .leaflet-container {
                 font-family: var(--primary-font);
-
+                .leaflet-popup-content{
+                    justify-items: center;
+                }
                 .map__hospLink {
                     background-color: var(--primary-color);
                     padding: 5px 10px;
@@ -602,8 +606,8 @@ import { Image } from "astro:assets";
         <Button text="Solicita más información" href="/contact"/>
     </section>
 </Layout>
-    <link rel="stylesheet" slot="header" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+    <!-- <link rel="stylesheet" slot="header" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/> -->
+<!-- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script> -->
 <script src="../scripts/map.js?v=1.0"></script>
 <script>
     document.addEventListener("astro:page-load", () => {
