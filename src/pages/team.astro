@@ -348,21 +348,22 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
         &.active{
         display: flex;
         width: 100%;
-        height: calc(100dvh - 80px);
+        height:100vh;
+        height: 100dvh;
         top: 0;
         left: 0;
         background-color: #00000080;
         align-items: center;
-        margin-top:80px;
+        /* margin-top:80px; */
         z-index:100;
         opacity:1;
         visibility:visible;
 
         .full-info{
-            /* max-height:95%; */
-            max-width:95%;
-            max-height: calc(83dvh);
-            transition: ease 0.5s max-width, ease 0.5s max-height;
+      max-height: 84dvh;
+                max-width: 95%;
+                transition: ease .5s max-width, ease .5s max-height;
+                margin-top: 85px;
         }
         }
     }
@@ -475,7 +476,7 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
             &.active{
                 .full-info{
                     max-width:97%;
-                    max-height:97%;
+                    /* max-height:97%; */
                 }
             }
         }
