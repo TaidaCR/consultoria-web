@@ -7,6 +7,223 @@ import 'leaflet/dist/leaflet.css';
 ---
 
 <Layout title="Inicio">
+    <link rel="preload" href="/assets/doctor-salqualis-home.webp" as="image" slot="head" />
+    <section class="jci-article" aria-labelledby="titulo-hero">
+        <div class="flex-adjust">
+            <div class="img-container">
+                <div>
+                    <h1 id="titulo-hero">
+                        Consultoría Salqualis: Expertos en Asesoría para la
+                        Acreditación JCI
+                    </h1>
+                    <Image
+                        src="/assets/doctor-salqualis-home.webp" alt="" aria-hidden="true"
+                        loading="eager" fetchpriority="high" width={1264} height={842} widths={[400, 800, 1264]}
+                        sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1264px" />
+                </div>
+            </div>
+            <div class="text-container">
+                <div>
+                    <p>
+                        Somos <strong
+                            >especialistas en la implementación de estándares de
+                            calidad <a
+                                href="/JCIAccreditation"
+                                aria-label="Leer más sobre Joint Commission International"
+                                ><span lang="en">Joint Commission International</span></a
+                            ></strong
+                        > para organizaciones de salud que buscan la excelencia operativa
+                        y la seguridad del paciente.
+                        <br />
+                        <br />
+                        Además realizamos asesoría a centros sanitarios para el desarrollo
+                        de estrategias trasformadoras, dirigidas a la mejora de la
+                        calidad y seguridad centrada en el paciente.
+                    </p>
+                    <p>
+                        Consultoría Salqualis cuenta con más de <strong
+                            >25 años de experiencia</strong
+                        > brindando soporte y consultoría a centros hospitalarios,
+                        ambulatorios y de atención primaria para el desarrollo de
+                        cambios estratégicos enfocados a mejora de la calidad y eficiencia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="map-article" id="centros-acred" aria-labelledby="titulo-centros">
+        <h2 id="titulo-centros">
+            Centros de Excelencia acreditados que avalan nuestra trayectoria
+        </h2>
+
+        <div class="flex-adjust">
+            <div>
+                <p>
+                    Nuestra mejor carta de presentación es la confianza de los
+                    numerosos hospitales y organizaciones de salud que nos
+                    eligen para acompañarles hasta el éxito de su acreditación
+                    inicial y en sus sucesivos procesos de reacreditación. Esta
+                    sólida experiencia, <strong
+                        >avalada por la fidelidad de directivos y profesionales
+                        de la salud</strong
+                    >, constituye nuestro mejor salvoconducto y un testimonio
+                    real del compromiso continuo que mantenemos con la
+                    excelencia de cada organización.
+                </p>
+                <p>
+                    Desde 1999, <strong>42 establecimientos</strong>
+                    de salud Públicos y Privados <strong
+                        >han obtenido su acreditación JCI bajo nuestra guía y
+                        soporte experto</strong
+                    >. La mayoría de estas organizaciones han seguido contando
+                    con nuestro apoyo en las sucesivas reacreditaciones
+                    trienales. Hemos trabajado con algunas de las instituciones
+                    sanitarias más prestigiosas a nivel nacional e
+                    internacional:
+                </p>
+            </div>
+            <div class="counter-div">
+                <span id="counter-num">42</span>
+                <span class="sr-only" aria-live="polite" id="counter-announcer"></span>
+                <p>
+                    <strong
+                        >+ de 40 centros acreditados por JCI con el
+                        acompañamiento de Consultoría Salqualis</strong
+                    >
+                </p>
+            </div>
+        </div>
+
+        <div style="width:100%">
+            {
+                paisesAcred.map((pais) => (
+                    <div class="accreditation-container">
+                        <div class="country-group">
+                            <button
+                                class="country-label fade-in-bottom"
+                                aria-expanded="false"
+                                aria-controls={`center-list-${pais.id}`}
+                            >
+                                {pais.country}
+                            </button>
+
+                            <ul class={`center-list ${pais.id}`} id={`center-list-${pais.id}`}>
+                                {pais.centers.map((centro) => (
+                                    <li style="white-space: pre-line;">{centro}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                ))
+            }
+
+            <div class="map-container fade-in-bottom">
+                <div id="map"></div>
+            </div>
+        </div>
+    </section>
+    <section class="currently-section" aria-labelledby="titulo-actual">
+        <h2 id="titulo-actual">¿En qué estamos trabajando actualmente?</h2>
+        <p>
+            14 centros están en proceso de consultoría para la acreditación
+            J.C.I.
+        </p>
+
+        <ul>
+            <li class="fade-in">
+                <div></div>
+                <p>
+                    3 hospitales en <strong>Chile</strong>
+                </p>
+            </li>
+            <li class="fade-in">
+                <div></div>
+                <p>
+                    2 centros ambulatorios en <strong>Chile</strong>
+                </p>
+            </li>
+            <li class="fade-in">
+                <div></div>
+                <p>
+                    1 centro de atención primaria en <strong>Chile</strong>
+                </p>
+            </li>
+
+            <li class="fade-in">
+                <div></div>
+                <p>2 hospitales en <strong>Perú</strong></p>
+            </li>
+
+            <li class="fade-in">
+                <div></div>
+                <p>10 hospitales en <strong>España</strong></p>
+            </li>
+        </ul>
+    </section>
+    <section class="accredit-article" aria-labelledby="titulo-transforma">
+        <div class="flex-adjust">
+            <div class="fade-in-left">
+                <h2 id="titulo-transforma">Transformamos Centros Sanitarios hacia la Excelencia</h2>
+                <p>
+                    Con el respaldo de nuestra trayectoria internacional,
+                    ayudamos a organizaciones de salud en varios países a
+                    cumplir con los exigentes estándares del modelo JCI.
+                </p>
+                <p>
+                    Las Organizaciones que ya han realizado este salto con éxito
+                    destacan por la mejora en la eficiencia de los centros, el
+                    aumento de la satisfacción de los clientes y en sus
+                    resultados en salud. Ha supuesto un reto para todos las
+                    profesionales implicados consiguiendo mejorar la atención a
+                    sus pacientes.
+                </p>
+
+                <p>
+                    Los estándares JCI tienen un enfoque muy asistencial lo que
+                    supone una gran ventaja respecto a otros modelos para contar
+                    con la motivación de los profesionales. Cada mejora
+                    propuesta tiene repercusión directa en los pacientes , por
+                    lo que es fácil de asumir y comprender.
+                </p>
+                <Image src="/assets/doctor-evaluacion-jci.webp" alt="" aria-hidden="true" width={1100} height={733} widths={[400, 800, 1100]}
+                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
+            </div>
+            <div class="fade-in-right">
+                <Image
+                    src="/assets/hospital-team.webp" alt="" aria-hidden="true" width={1100} height={753} widths={[400, 800, 1100]}
+                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
+
+                <h2>¿Cuál es el papel de Salqualis?</h2>
+                <p>
+                    Ofrecemos la tutoría necesaria para avanzar de forma segura,
+                    evitando errores y optimizando los recursos, y tomando
+                    decisiones certeras.
+                </p>
+                <p>
+                    Es un camino en el que podemos acompañar a los centros hacia
+                    la mejora continua y el cambio cultural de la organización.
+                    Este proceso puede incluir, si así lo decide la
+                    organización, el reto de alcanzar la acreditación JCI.
+                </p>
+
+                <h2>
+                    Por qué elegir a Salqualis para su Acreditación de Calidad
+                </h2>
+                <p>
+                    Nuestra consultoría actúa como el guía estratégico que tu
+                    organización necesita. Nuestro equipo de élite ofrece un
+                    acompañamiento cercano y experto para asegurar que su
+                    institución <strong>alcance el Sello de Oro</strong> de la calidad
+                    sanitaria internacional. Te invitamos a conocer a <a
+                        href="/team">nuestro equipo de profesionales.</a
+                    >
+                </p>
+            </div>
+        </div>
+        <Button text="Solicita más información" href="/contact"/>
+    </section>
+</Layout>
+
 <style>
     .jci-article {
         position: relative;
@@ -390,224 +607,6 @@ import 'leaflet/dist/leaflet.css';
     }
 
 </style>
-    <link rel="preload" href="/assets/doctor-salqualis-home.webp" as="image" slot="head" />
-    <section class="jci-article" aria-labelledby="titulo-hero">
-        <div class="flex-adjust">
-            <div class="img-container">
-                <div>
-                    <h1 id="titulo-hero">
-                        Consultoría Salqualis: Expertos en Asesoría para la
-                        Acreditación JCI
-                    </h1>
-                    <Image
-                        src="/assets/doctor-salqualis-home.webp" alt="" aria-hidden="true"
-                        loading="eager" fetchpriority="high" width={1264} height={842} widths={[400, 800, 1264]}
-                        sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1264px" />
-                </div>
-            </div>
-            <div class="text-container">
-                <div>
-                    <p>
-                        Somos <strong
-                            >especialistas en la implementación de estándares de
-                            calidad <a
-                                href="/JCIAccreditation"
-                                aria-label="Leer más sobre Joint Commission International"
-                                ><span lang="en">Joint Commission International</span></a
-                            ></strong
-                        > para organizaciones de salud que buscan la excelencia operativa
-                        y la seguridad del paciente.
-                        <br />
-                        <br />
-                        Además realizamos asesoría a centros sanitarios para el desarrollo
-                        de estrategias trasformadoras, dirigidas a la mejora de la
-                        calidad y seguridad centrada en el paciente.
-                    </p>
-                    <p>
-                        Consultoría Salqualis cuenta con más de <strong
-                            >25 años de experiencia</strong
-                        > brindando soporte y consultoría a centros hospitalarios,
-                        ambulatorios y de atención primaria para el desarrollo de
-                        cambios estratégicos enfocados a mejora de la calidad y eficiencia.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="map-article" id="centros-acred" aria-labelledby="titulo-centros">
-        <h2 id="titulo-centros">
-            Centros de Excelencia acreditados que avalan nuestra trayectoria
-        </h2>
-
-        <div class="flex-adjust">
-            <div>
-                <p>
-                    Nuestra mejor carta de presentación es la confianza de los
-                    numerosos hospitales y organizaciones de salud que nos
-                    eligen para acompañarles hasta el éxito de su acreditación
-                    inicial y en sus sucesivos procesos de reacreditación. Esta
-                    sólida experiencia, <strong
-                        >avalada por la fidelidad de directivos y profesionales
-                        de la salud</strong
-                    >, constituye nuestro mejor salvoconducto y un testimonio
-                    real del compromiso continuo que mantenemos con la
-                    excelencia de cada organización.
-                </p>
-                <p>
-                    Desde 1999, <strong>42 establecimientos</strong>
-                    de salud Públicos y Privados <strong
-                        >han obtenido su acreditación JCI bajo nuestra guía y
-                        soporte experto</strong
-                    >. La mayoría de estas organizaciones han seguido contando
-                    con nuestro apoyo en las sucesivas reacreditaciones
-                    trienales. Hemos trabajado con algunas de las instituciones
-                    sanitarias más prestigiosas a nivel nacional e
-                    internacional:
-                </p>
-            </div>
-            <div class="counter-div">
-                <span id="counter-num">42</span>
-                <span class="sr-only" aria-live="polite" id="counter-announcer"></span>
-                <p>
-                    <strong
-                        >+ de 40 centros acreditados por JCI con el
-                        acompañamiento de Consultoría Salqualis</strong
-                    >
-                </p>
-            </div>
-        </div>
-
-        <div style="width:100%">
-            {
-                paisesAcred.map((pais) => (
-                    <div class="accreditation-container">
-                        <div class="country-group">
-                            <button
-                                class="country-label fade-in-bottom"
-                                aria-expanded="false"
-                                aria-controls={`center-list-${pais.id}`}
-                            >
-                                {pais.country}
-                            </button>
-
-                            <ul class={`center-list ${pais.id}`} id={`center-list-${pais.id}`}>
-                                {pais.centers.map((centro) => (
-                                    <li style="white-space: pre-line;">{centro}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                ))
-            }
-
-            <div class="map-container fade-in-bottom">
-                <div id="map"></div>
-            </div>
-        </div>
-    </section>
-    <section class="currently-section" aria-labelledby="titulo-actual">
-        <h2 id="titulo-actual">¿En qué estamos trabajando actualmente?</h2>
-        <p>
-            14 centros están en proceso de consultoría para la acreditación
-            J.C.I.
-        </p>
-
-        <ul>
-            <li class="fade-in">
-                <div></div>
-                <p>
-                    3 hospitales en <strong>Chile</strong>
-                </p>
-            </li>
-            <li class="fade-in">
-                <div></div>
-                <p>
-                    2 centros ambulatorios en <strong>Chile</strong>
-                </p>
-            </li>
-            <li class="fade-in">
-                <div></div>
-                <p>
-                    1 centro de atención primaria en <strong>Chile</strong>
-                </p>
-            </li>
-
-            <li class="fade-in">
-                <div></div>
-                <p>2 hospitales en <strong>Perú</strong></p>
-            </li>
-
-            <li class="fade-in">
-                <div></div>
-                <p>10 hospitales en <strong>España</strong></p>
-            </li>
-        </ul>
-    </section>
-    <section class="accredit-article" aria-labelledby="titulo-transforma">
-        <div class="flex-adjust">
-            <div class="fade-in-left">
-                <h2 id="titulo-transforma">Transformamos Centros Sanitarios hacia la Excelencia</h2>
-                <p>
-                    Con el respaldo de nuestra trayectoria internacional,
-                    ayudamos a organizaciones de salud en varios países a
-                    cumplir con los exigentes estándares del modelo JCI.
-                </p>
-                <p>
-                    Las Organizaciones que ya han realizado este salto con éxito
-                    destacan por la mejora en la eficiencia de los centros, el
-                    aumento de la satisfacción de los clientes y en sus
-                    resultados en salud. Ha supuesto un reto para todos las
-                    profesionales implicados consiguiendo mejorar la atención a
-                    sus pacientes.
-                </p>
-
-                <p>
-                    Los estándares JCI tienen un enfoque muy asistencial lo que
-                    supone una gran ventaja respecto a otros modelos para contar
-                    con la motivación de los profesionales. Cada mejora
-                    propuesta tiene repercusión directa en los pacientes , por
-                    lo que es fácil de asumir y comprender.
-                </p>
-                <Image src="/assets/doctor-evaluacion-jci.webp" alt="" aria-hidden="true" width={1100} height={733} widths={[400, 800, 1100]}
-                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
-            </div>
-            <div class="fade-in-right">
-                <Image
-                    src="/assets/hospital-team.webp" alt="" aria-hidden="true" width={1100} height={753} widths={[400, 800, 1100]}
-                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
-
-                <h2>¿Cuál es el papel de Salqualis?</h2>
-                <p>
-                    Ofrecemos la tutoría necesaria para avanzar de forma segura,
-                    evitando errores y optimizando los recursos, y tomando
-                    decisiones certeras.
-                </p>
-                <p>
-                    Es un camino en el que podemos acompañar a los centros hacia
-                    la mejora continua y el cambio cultural de la organización.
-                    Este proceso puede incluir, si así lo decide la
-                    organización, el reto de alcanzar la acreditación JCI.
-                </p>
-
-                <h2>
-                    Por qué elegir a Salqualis para su Acreditación de Calidad
-                </h2>
-                <p>
-                    Nuestra consultoría actúa como el guía estratégico que tu
-                    organización necesita. Nuestro equipo de élite ofrece un
-                    acompañamiento cercano y experto para asegurar que su
-                    institución <strong>alcance el Sello de Oro</strong> de la calidad
-                    sanitaria internacional. Te invitamos a conocer a <a
-                        href="/team">nuestro equipo de profesionales.</a
-                    >
-                </p>
-            </div>
-        </div>
-        <Button text="Solicita más información" href="/contact"/>
-    </section>
-</Layout>
-    <!-- <link rel="stylesheet" slot="header" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/> -->
-<!-- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script> -->
 <script src="../scripts/map.js?v=1.0"></script>
 <script>
     document.addEventListener("astro:page-load", () => {

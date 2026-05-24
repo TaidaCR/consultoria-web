@@ -224,6 +224,10 @@ strong{
   outline-offset: 2px;
 }
 
+body.stop-scroll {
+    overflow: hidden;
+}
+
 .flex-adjust {
     display: flex;
     gap: 30px;
