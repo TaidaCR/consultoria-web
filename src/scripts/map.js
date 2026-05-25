@@ -1,5 +1,13 @@
 //MAPA
 import L from 'leaflet';
+
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+    iconUrl: '/assets/leaflet/marker-icon.png',
+    iconRetinaUrl: '/assets/leaflet/marker-icon-2x.png',
+    shadowUrl: '/assets/leaflet/marker-shadow.png',
+});
+
 document.addEventListener('astro:page-load', () => {
     const mapContainer = document.getElementById('map');
     let zoom = 3;
