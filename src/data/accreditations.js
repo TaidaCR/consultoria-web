@@ -4,6 +4,9 @@ export const paisesAcred = [
     country: "ESPAÑA",
     centers: [
       "Hospital Universitario Gregorio Marañón. Hospital Materno-infantil. SERMAS. Madrid",
+      "Hospital General Universitario de Villalba. Comunidad de Madrid",
+      "Hospital Universitario Rey Juan Carlos de Móstoles. Comunidad de Madrid",
+      "Hospital Universitario General de Cataluña. Grupo Quirón Salud. San Cugat del Vallés. Barcelona",
       "Hospital Universitario de Cruces. Baracaldo. Osakidetza. Vizcaya.",
       "Hospital del Alto Deba en Mondragón, Osakidetza. Guipuzcoa.",
       "Hospital Universitario Costa del Sol. Marbella. SAS. Málaga.",

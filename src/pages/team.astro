@@ -1,11 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { team } from "../data/team.js"
+import { team } from "../data/team.js";
 ---
 
-<Layout title="Equipo"
-description="Conoce al equipo de consultores detrás de Salqualis. Especialistas con amplia trayectoria en gestión de calidad, auditorías y acreditaciones JCI.">
-    <link rel="preload" href="/assets/team/JGarcia.webp" as="image" slot="header" fetchpriority="high"/>
+<Layout
+    title="Equipo"
+    description="Conoce al equipo de consultores detrás de Salqualis. Especialistas con amplia trayectoria en gestión de calidad, auditorías y acreditaciones JCI."
+>
+    <link
+        rel="preload"
+        href="/assets/team/JGarcia.webp"
+        as="image"
+        slot="header"
+        fetchpriority="high"
+    />
 
     <section aria-labelledby="titulo-equipo" class="team-section">
         <div>
@@ -15,33 +23,68 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
             <div class="team-grid" role="list">
                 {
                     team.map((member, key) => (
-                        <article class={`team-card img-${key+1} ${member == team[0] ? 'accent' : ''}`} role="listitem">
-
-                                    <div class="img-container">
-                                        <img src={member.image} alt="" loading="lazy" />
-                                    </div>
-                                    <div class="text-container">
-                                        <h2>
-                                            <img src={member.icon} alt="" loading="lazy" />{member.name}
-                                        </h2>
-                                        <p>
-                                            {member.role}
-                                        </p>
-                                        {(key === 0) ? (
-                                            <p>
-                                                {member.description}
-                                            </p>
-                                        ) : ""
-                                        }
-                                        <button class="team-card-btn" aria-haspopup="dialog"
-                                                aria-label={`Ver CV completo de ${member.name}`}>
-                                            <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="miter">
-                                                <line x1="5.99" y1="12" x2="6" y2="12" stroke-linecap="round" stroke-width="2"/>
-                                                <line x1="11.99" y1="12" x2="12" y2="12" stroke-linecap="round" stroke-width="2"/>
-                                                <line x1="17.99" y1="12" x2="18" y2="12" stroke-linecap="round" stroke-width="2"/>
-                                            </svg>
-                                        </button>
-
+                        <article
+                            class={`team-card img-${key + 1} ${member == team[0] ? "accent" : ""}`}
+                            role="listitem"
+                        >
+                            <div class="img-container">
+                                <img src={member.image} alt="" loading="lazy" />
+                            </div>
+                            <div class="text-container">
+                                <h2>
+                                    <img
+                                        src={member.icon}
+                                        alt=""
+                                        loading="lazy"
+                                    />
+                                    {member.name}
+                                </h2>
+                                <p>{member.role}</p>
+                                {key === 0 ? <p>{member.description}</p> : ""}
+                                <button
+                                    class="team-card-btn"
+                                    aria-haspopup="dialog"
+                                    aria-label={`Ver CV completo de ${member.name}`}
+                                >
+                                    <svg
+                                        focusable="false"
+                                        aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="30"
+                                        height="30"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="miter"
+                                    >
+                                        <line
+                                            x1="5.99"
+                                            y1="12"
+                                            x2="6"
+                                            y2="12"
+                                            stroke-linecap="round"
+                                            stroke-width="2"
+                                        />
+                                        <line
+                                            x1="11.99"
+                                            y1="12"
+                                            x2="12"
+                                            y2="12"
+                                            stroke-linecap="round"
+                                            stroke-width="2"
+                                        />
+                                        <line
+                                            x1="17.99"
+                                            y1="12"
+                                            x2="18"
+                                            y2="12"
+                                            stroke-linecap="round"
+                                            stroke-width="2"
+                                        />
+                                    </svg>
+                                </button>
                             </div>
                         </article>
                     ))
@@ -50,49 +93,62 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
             <div class="modals-container">
                 {
                     team.map((member, key) => (
-                        <div class="modalover" role="dialog" aria-modal="true" aria-label={`Información de ${member.name}`} inert>
+                        <div
+                            class="modalover"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={`Información de ${member.name}`}
+                            inert
+                        >
                             <div class="full-info">
-                                <button class="close-btn" aria-label="Cerrar ventana">x</button>
+                                <button
+                                    class="close-btn"
+                                    aria-label="Cerrar ventana"
+                                >
+                                    x
+                                </button>
                                 <div class="member-main-info">
                                     <div class="img-container">
                                         <img src={member.image} alt="" />
-                                        </div>
-                                        <h2>
-                                        </h2>
-                                        <p class="role">
-                                            <strong>{member.role}</strong>
-                                        </p>
-                                        <p class="description">
-                                            {member.description}
-                                        </p>
+                                    </div>
+                                    <h2>{member.name}</h2>
+                                    <p class="role">
+                                        <strong>{member.role}</strong>
+                                    </p>
+                                    <p class="description">
+                                        {member.description}
+                                    </p>
                                 </div>
                                 <div class="member-cv">
                                     <div>
                                         <p>TITULACIÓN DESTACADA</p>
                                         <ul>
-                                        {member.cvdestacado.map((item) => (
-                                            <li>{item}</li>
-                                        )
-                                        )}
+                                            {member.cvdestacado.map((item) => (
+                                                <li>{item}</li>
+                                            ))}
                                         </ul>
                                     </div>
-                                <div class="info-consultoria ">
-                                    <p>CONSULTORÍA SALQUALIS</p>
-                                    <ul class="list-icon">{member.cvconsultoria.map((item) => (
-                                        <li>{item}</li>
-                                    )
-                                    )}</ul>
+                                    <div class="info-consultoria ">
+                                        <p>CONSULTORÍA SALQUALIS</p>
+                                        <ul class="list-icon">
+                                            {member.cvconsultoria.map(
+                                                (item) => (
+                                                    <li>{item}</li>
+                                                ),
+                                            )}
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <p>EXPERIENCIA PROFESIONAL</p>
+                                        <ul>
+                                            {member.cvtrayectoria.map(
+                                                (item) => (
+                                                    <li>{item}</li>
+                                                ),
+                                            )}
+                                        </ul>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p>EXPERIENCIA PROFESIONAL</p>
-                                    <ul>{member.cvtrayectoria.map((item) => (
-                                        <li>{item}</li>
-                                    )
-                                    )}</ul>
-                                </div>
-
-                                </div>
-
                             </div>
                         </div>
                     ))
@@ -103,429 +159,428 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
 </Layout>
 
 <style>
-.team-section {
-    text-align: center;
-    position: relative;
-
-    &:before {
-        content: "";
-        background-image: url(/assets/bg-team.svg);
-        background-size: contain;
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        z-index: -1;
-    }
-
-    .team-grid {
-        gap: 30px;
-        margin-bottom: 30px;
-        max-width: var(--max-width-main);
-        display: grid;
-        overflow: visible;
-        width: 100%;
-
-        .team-card {
-            position: relative;
-            background-color: var(--primary-color);
-            border-radius: 10px;
-            box-shadow: rgb(0 0 0 / 24%) 0px 3px 8px;
-
-            h2 {
-                display: flex;
-                justify-content: center;
-                gap: 5px;
-                font-size: 22px;
-                margin-bottom: 10px;
-                img{
-                    display:none;
-                }
-            }
-
-            &.accent {
-                background-color: var(--secondary-color);
-
-                .img-container img{
-                    object-position: bottom;
-                }
-
-                .text-container{
-                    padding: 20px;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-
-                    .team-card-btn:hover{
-                        background-color: #83a5b1;
-                    }
-
-                    p:first-of-type{
-                        display:none;
-                    }
-
-                    p{
-                        padding-bottom:25px;
-                    }
-                }
-            }
-            
-            .img-container {
-                height:300px;
-                border-radius:13px;
-                justify-self: center;
-                margin: 40px auto 0;
-                width:250px;
-                img{
-                    object-fit: cover;
-                    height: 100%;
-                    width:100%;
-                    transition: ease 0.3s filter;
-                    object-position: top;
-                }
-            }
-
-            &.img-3{
-                .img-container{
-                    img{
-                        object-position: center -47px;
-                    }
-                }
-            }
-
-            &.img-8,
-            &.img-7{
-                .img-container{
-                    img{
-                        object-position: center;
-                    }
-                }
-            }
-
-            .text-container{
-                padding: 0 15px 30px;
-                img{
-                    width: 25px;
-                }
-
-                p{
-                    margin-top:5px;
-                }
-            }
-
-            .team-card-btn {
-                position: absolute;
-                bottom: 5px;
-                right: 5px;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                background: none;
-                border: none;
-                cursor: pointer;
-                border-radius: 8px;
-                color: var(--color-dark);
-                transition: background-color 0.2s ease;
-
-                &:hover,
-                &:focus-visible {
-                    background-color: #a9bfc2;
-                }
-
-                &:focus-visible {
-                    outline: 2px solid var(--secondary-color);
-                    outline-offset: 2px;
-                }
-
-                svg {
-                    width: 40px;
-                    height: 40px;
-                }
-            }
-        }
-    }
-
-    .modalover{
-        visibility:hidden;
-        opacity:0;
-        transition: opacity 0.2s ease, visibility 0.3s;
-        position: fixed;
-
-        .full-info{
-            max-width:0;
-            max-height:0;
-            flex-direction: column;
-            overflow-y: auto;
-            background-color: white;
-            height: fit-content;
-            padding-left: 0;
-            display: flex;
-            border-radius: 10px;
-            margin: 0 auto;
-            position:relative;
-            box-shadow: 0px 0px 9px 0px #474646;
-
-            .member-main-info{
-                justify-content: center;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                background-color: #e2eaeb;
-                gap:15px;
-                background-image: url(/assets/bg-team.svg);
-                width: auto;
-                padding: 30px;
-                margin:15px 30px 0px;
-                border-radius:10px;
-                border-right:none;
-
-                .img-container{
-                    height: 40%;
-                        max-width:250px;
-                        aspect-ratio: 1 / 1.3;
-                    img{
-                        width:100%; 
-                        height:100%;
-                        object-fit: cover;
-                        
-                    }
-                }
-
-                h2 {
-                    font-size: 22px;
-                    margin:0;
-                }
-
-                p{
-                    margin:0;
-                }
-            }
-
-            .member-cv{
-                text-align: left;
-                margin:0;
-                width:auto;
-                overflow-x: visible;
-                padding:20px;
-
-                .info-consultoria{
-                    background-color: #c7d6d885;
-                    padding: 15px 30px;
-                    border-radius: 5px;
-                }
-
-                p{
-                    font-weight:600;
-                }
-
-                ul:not(.list-icon){
-                    margin-left: 20px;
-                    li{
-                        list-style: disc;
-                    }
-                }
-            }
-
-            .close-btn{
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                border-radius: 50px;
-                position: sticky;
-                background-color: var(--secondary-color);
-                min-width: 45px;
-                min-height: 45px;
-                width: 30px;
-                height: 30px;
-                left: 8px;
-                top:8px;
-                color:black;
-                &:hover{
-                    opacity:0.8;
-                }
-            }
-        }
-
-        &.active{
-        display: flex;
-        width: 100%;
-        /* height:100vh;
-        height: 100dvh; */
-        top: 0;
-        bottom:0;
-        left: 0;
-        background-color: #00000080;
-        align-items: center;
-        /* margin-top:80px; */
-        z-index:100;
-        opacity:1;
-        visibility:visible;
-
-        .full-info{
-      max-height: 84dvh;
-                max-width: 95%;
-                transition: ease .5s max-width, ease .5s max-height;
-                margin-top: 85px;
-        }
-        }
-    }
-}
-
-@media(min-width:475px){
     .team-section {
+        text-align: center;
+        position: relative;
+
+        &:before {
+            content: "";
+            background-image: url(/assets/bg-team.svg);
+            background-size: contain;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            z-index: -1;
+        }
+
         .team-grid {
-            grid-template-columns: repeat(2, minmax(200px, 1fr));
-            gap:15px;
-
-            .team-card{
-                .img-container{
-                    padding: 20px 20px 0px;
-                    margin-top:0;
-                    box-sizing: border-box;
-                    width: 100%;
-                    aspect-ratio: 1 / 1.1;
-                    height:auto;
-                }
-
-                            &.img-3 {
-                & .img-container {
-                    img {
-                        object-position: center -25px;
-                    }
-                }
-            }
-            }
-
-            .team-card.accent {
-                display: flex;
-                grid-column: 1 / 3;
-
-                .img-container{
-                    width:50%;
-                    padding: 15px 0px 15px 15px;
-
-                }
-
-                .text-container{
-                    width:50%;
-                    padding: 10px;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-                }
-            }
-        }
-    }
-}
-
-@media(min-width:576px){
-    .team-section{
-        .modalover.active{
-            .full-info{
-                max-width:90%;
-            }
-        }
-    }
-
-}
-
-@media(min-width:768px){
-    .team-section{
-        .team-grid{
-            max-width: 800px;
+            gap: 30px;
+            margin-bottom: 30px;
+            max-width: var(--max-width-main);
+            display: grid;
+            overflow: visible;
+            width: 100%;
 
             .team-card {
-                h2{
-                    img{
-                        display:flex;
+                position: relative;
+                background-color: var(--primary-color);
+                border-radius: 10px;
+                box-shadow: rgb(0 0 0 / 24%) 0px 3px 8px;
+
+                h2 {
+                    display: flex;
+                    justify-content: center;
+                    gap: 5px;
+                    font-size: 22px;
+                    margin-bottom: 10px;
+                    img {
+                        display: none;
+                    }
+                }
+
+                &.accent {
+                    background-color: var(--secondary-color);
+
+                    .img-container img {
+                        object-position: bottom;
+                    }
+
+                    .text-container {
+                        padding: 20px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+
+                        .team-card-btn:hover {
+                            background-color: #83a5b1;
+                        }
+
+                        p:first-of-type {
+                            display: none;
+                        }
+
+                        p {
+                            padding-bottom: 25px;
+                        }
+                    }
+                }
+
+                .img-container {
+                    height: 300px;
+                    border-radius: 13px;
+                    justify-self: center;
+                    margin: 40px auto 0;
+                    width: 250px;
+                    img {
+                        object-fit: cover;
+                        height: 100%;
+                        width: 100%;
+                        transition: ease 0.3s filter;
+                        object-position: top;
+                    }
+                }
+
+                &.img-3 {
+                    .img-container {
+                        img {
+                            object-position: center -47px;
+                        }
+                    }
+                }
+
+                &.img-8,
+                &.img-7 {
+                    .img-container {
+                        img {
+                            object-position: center;
+                        }
+                    }
+                }
+
+                .text-container {
+                    padding: 0 15px 30px;
+                    img {
+                        width: 25px;
+                    }
+
+                    p {
+                        margin-top: 5px;
+                    }
+                }
+
+                .team-card-btn {
+                    position: absolute;
+                    bottom: 5px;
+                    right: 5px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    border-radius: 8px;
+                    color: var(--color-dark);
+                    transition: background-color 0.2s ease;
+
+                    &:hover,
+                    &:focus-visible {
+                        background-color: #a9bfc2;
+                    }
+
+                    &:focus-visible {
+                        outline: 2px solid var(--secondary-color);
+                        outline-offset: 2px;
+                    }
+
+                    svg {
+                        width: 40px;
+                        height: 40px;
                     }
                 }
             }
         }
 
-        .modalover{
-            .full-info{
-                flex-direction:row;
-                padding:0;
+        .modalover {
+            visibility: hidden;
+            opacity: 0;
+            transition:
+                opacity 0.2s ease,
+                visibility 0.3s;
+            position: fixed;
 
-                .member-cv{
-                    margin: 20px 20px 20px 0px;
-                    overflow-y:auto;
-                    width: 50%;
-                }
+            .full-info {
+                max-width: 0;
+                max-height: 0;
+                flex-direction: column;
+                overflow-y: auto;
+                background-color: white;
+                height: fit-content;
+                padding-left: 0;
+                display: flex;
+                border-radius: 10px;
+                margin: 0 auto;
+                position: relative;
+                box-shadow: 0px 0px 9px 0px #474646;
 
                 .member-main-info {
-                    width: 50%;
-                    border-right: 1px solid #2e656933;
-                    margin:0;
-                    padding:20px;
-                    border-top-right-radius: 0px;
-                    border-bottom-right-radius: 0px;
-                    .description{
-                        max-width: 380px;
+                    justify-content: center;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    background-color: #e2eaeb;
+                    gap: 15px;
+                    background-image: url(/assets/bg-team.svg);
+                    width: auto;
+                    padding: 30px;
+                    margin: 15px 30px 0px;
+                    border-radius: 10px;
+                    border-right: none;
+
+                    .img-container {
+                        height: 40%;
+                        max-width: 250px;
+                        aspect-ratio: 1 / 1.3;
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                        }
+                    }
+
+                    h2 {
+                        font-size: 22px;
+                        margin: 0;
+                    }
+
+                    p {
+                        margin: 0;
                     }
                 }
 
-                .close-btn{
-                    position: absolute;
-                    left: 15px;
-                    top: 10px;
-                    cursor: pointer;
-                    background-color: white;
-                
+                .member-cv {
+                    text-align: left;
+                    margin: 0;
+                    width: auto;
+                    overflow-x: visible;
+                    padding: 20px;
+
+                    .info-consultoria {
+                        background-color: #c7d6d885;
+                        padding: 15px 30px;
+                        border-radius: 5px;
+                    }
+
+                    p {
+                        font-weight: 600;
+                    }
+
+                    ul:not(.list-icon) {
+                        margin-left: 20px;
+                        li {
+                            list-style: disc;
+                        }
+                    }
+                }
+
+                .close-btn {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 50px;
+                    position: sticky;
+                    background-color: var(--secondary-color);
+                    min-width: 45px;
+                    min-height: 45px;
+                    width: 30px;
+                    height: 30px;
+                    left: 8px;
+                    top: 8px;
+                    color: black;
+                    &:hover {
+                        opacity: 0.8;
+                    }
                 }
             }
-            &.active{
-                .full-info{
-                    max-width:97%;
-                    /* max-height:97%; */
+
+            &.active {
+                display: flex;
+                width: 100%;
+                /* height:100vh;
+        height: 100dvh; */
+                top: 0;
+                bottom: 0;
+                left: 0;
+                background-color: #00000080;
+                align-items: center;
+                /* margin-top:80px; */
+                z-index: 100;
+                opacity: 1;
+                visibility: visible;
+
+                .full-info {
+                    max-height: 84dvh;
+                    max-width: 95%;
+                    transition:
+                        ease 0.5s max-width,
+                        ease 0.5s max-height;
+                    margin-top: 85px;
                 }
             }
         }
     }
-}
 
-@media(min-width:991px){
-    .team-section{
-        .modalover.active {
-            .full-info{
-                max-width: 85%;
-            }
-        }
-    }
-}
+    @media (min-width: 475px) {
+        .team-section {
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(200px, 1fr));
+                gap: 15px;
 
+                .team-card {
+                    .img-container {
+                        padding: 20px 20px 0px;
+                        margin-top: 0;
+                        box-sizing: border-box;
+                        width: 100%;
+                        aspect-ratio: 1 / 1.1;
+                        height: auto;
+                    }
 
-@media(min-width:1200px){
-    .team-section{
-        .team-grid{
-            max-width:1100px;
-            grid-template-columns: repeat(3, minmax(300px, 1fr));
-            .team-card{
-                img{
-                    filter: grayscale(0.5);
+                    &.img-3 {
+                        & .img-container {
+                            img {
+                                object-position: center -25px;
+                            }
+                        }
+                    }
+                }
 
-                    &:hover{
-                    filter:none;
+                .team-card.accent {
+                    display: flex;
+                    grid-column: 1 / 3;
+
+                    .img-container {
+                        width: 50%;
+                        padding: 15px 0px 15px 15px;
+                    }
+
+                    .text-container {
+                        width: 50%;
+                        padding: 10px;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
                     }
                 }
             }
         }
+    }
 
-        .modalover .full-info .member-main-info{
-            width:40%;
-        }
-
-        .modalover .member-cv{
-            width:60%;
+    @media (min-width: 576px) {
+        .team-section {
+            .modalover.active {
+                .full-info {
+                    max-width: 90%;
+                }
+            }
         }
     }
-}
 
-@media(min-width:1400px){
-    .modalover.active .full-info{
-        max-width: 65%;
+    @media (min-width: 768px) {
+        .team-section {
+            .team-grid {
+                max-width: 800px;
+
+                .team-card {
+                    h2 {
+                        img {
+                            display: flex;
+                        }
+                    }
+                }
+            }
+
+            .modalover {
+                .full-info {
+                    flex-direction: row;
+                    padding: 0;
+
+                    .member-cv {
+                        margin: 20px 20px 20px 0px;
+                        overflow-y: auto;
+                        width: 50%;
+                    }
+
+                    .member-main-info {
+                        width: 50%;
+                        border-right: 1px solid #2e656933;
+                        margin: 0;
+                        padding: 20px;
+                        border-top-right-radius: 0px;
+                        border-bottom-right-radius: 0px;
+                        .description {
+                            max-width: 380px;
+                        }
+                    }
+
+                    .close-btn {
+                        position: absolute;
+                        left: 15px;
+                        top: 10px;
+                        cursor: pointer;
+                        background-color: white;
+                    }
+                }
+                &.active {
+                    .full-info {
+                        max-width: 97%;
+                        /* max-height:97%; */
+                    }
+                }
+            }
+        }
     }
-}
+
+    @media (min-width: 991px) {
+        .team-section {
+            .modalover.active {
+                .full-info {
+                    max-width: 85%;
+                }
+            }
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .team-section {
+            .team-grid {
+                max-width: 1100px;
+                grid-template-columns: repeat(3, minmax(300px, 1fr));
+                .team-card {
+                    img {
+                        filter: grayscale(0.5);
+
+                        &:hover {
+                            filter: none;
+                        }
+                    }
+                }
+            }
+
+            .modalover .full-info .member-main-info {
+                width: 40%;
+            }
+
+            .modalover .member-cv {
+                width: 60%;
+            }
+        }
+    }
+
+    @media (min-width: 1400px) {
+        .modalover.active .full-info {
+            max-width: 65%;
+        }
+    }
 </style>
 
 <script>
@@ -533,34 +588,48 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
 
     document.addEventListener("click", (e) => {
         const target = e.target as HTMLElement;
-        const teamCardBtn = target.closest(".team-card-btn") as HTMLElement | null;
+        const teamCardBtn = target.closest(
+            ".team-card-btn",
+        ) as HTMLElement | null;
         const backInfo = target.closest(".full-info");
         const body = document.querySelector("body");
 
-        if(target.classList.contains("close-btn")){
-            const activeModal = target.closest(".modalover.active") as HTMLElement | null;
+        if (target.classList.contains("close-btn")) {
+            const activeModal = target.closest(
+                ".modalover.active",
+            ) as HTMLElement | null;
             activeModal?.classList.remove("active");
             activeModal?.setAttribute("inert", "");
             body?.classList.remove("stop-scroll");
             lastFocusedElement?.focus();
             lastFocusedElement = null;
-        }else if (teamCardBtn || backInfo) {
-            const btn = teamCardBtn || target.closest(".team-card-btn") as HTMLElement;
+        } else if (teamCardBtn || backInfo) {
+            const btn =
+                teamCardBtn ||
+                (target.closest(".team-card-btn") as HTMLElement);
             const parentCard = btn?.closest(".team-card");
             const cards = document.querySelectorAll(".team-card");
-            const cardIndex = Array.from(cards).indexOf(parentCard as HTMLElement);
-            const modal = document.querySelectorAll(".modalover")[cardIndex] as HTMLElement;
+            const cardIndex = Array.from(cards).indexOf(
+                parentCard as HTMLElement,
+            );
+            const modal = document.querySelectorAll(".modalover")[
+                cardIndex
+            ] as HTMLElement;
             if (modal) {
                 modal.classList.add("active");
                 modal.removeAttribute("inert");
                 body?.classList.add("stop-scroll");
                 lastFocusedElement = btn;
                 setTimeout(() => {
-                    (modal.querySelector(".close-btn") as HTMLElement | null)?.focus();
+                    (
+                        modal.querySelector(".close-btn") as HTMLElement | null
+                    )?.focus();
                 }, 100);
             }
-        }else{
-            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
+        } else {
+            const activeModal = document.querySelector(
+                ".modalover.active",
+            ) as HTMLElement | null;
             if (activeModal) {
                 activeModal.classList.remove("active");
                 activeModal.setAttribute("inert", "");
@@ -578,7 +647,7 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
             if (!activeModal) return;
 
             const focusable = activeModal.querySelectorAll<HTMLElement>(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
             );
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
@@ -593,7 +662,9 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
         }
 
         if (e.key === "Escape") {
-            const activeModal = document.querySelector(".modalover.active") as HTMLElement | null;
+            const activeModal = document.querySelector(
+                ".modalover.active",
+            ) as HTMLElement | null;
             if (activeModal) {
                 activeModal.classList.remove("active");
                 activeModal.setAttribute("inert", "");
@@ -602,7 +673,5 @@ description="Conoce al equipo de consultores detrás de Salqualis. Especialistas
                 lastFocusedElement = null;
             }
         }
-
-
     });
 </script>

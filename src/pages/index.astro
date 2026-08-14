@@ -3,11 +3,16 @@ import Layout from "../layouts/Layout.astro";
 import { paisesAcred } from "../data/accreditations.js";
 import Button from "../components/Button.astro";
 import { Image } from "astro:assets";
-import 'leaflet/dist/leaflet.css';
+import "leaflet/dist/leaflet.css";
 ---
 
 <Layout title="Inicio">
-    <link rel="preload" href="/assets/doctor-salqualis-home.webp" as="image" slot="head" />
+    <link
+        rel="preload"
+        href="/assets/doctor-salqualis-home.webp"
+        as="image"
+        slot="head"
+    />
     <section class="jci-article" aria-labelledby="titulo-hero">
         <div class="flex-adjust">
             <div class="img-container">
@@ -17,9 +22,16 @@ import 'leaflet/dist/leaflet.css';
                         Acreditación JCI
                     </h1>
                     <Image
-                        src="/assets/doctor-salqualis-home.webp" alt="" aria-hidden="true"
-                        loading="eager" fetchpriority="high" width={1264} height={842} widths={[400, 800, 1264]}
-                        sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1264px" />
+                        src="/assets/doctor-salqualis-home.webp"
+                        alt=""
+                        aria-hidden="true"
+                        loading="eager"
+                        fetchpriority="high"
+                        width={1264}
+                        height={842}
+                        widths={[400, 800, 1264]}
+                        sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1264px"
+                    />
                 </div>
             </div>
             <div class="text-container">
@@ -30,7 +42,9 @@ import 'leaflet/dist/leaflet.css';
                             calidad <a
                                 href="/JCIAccreditation"
                                 aria-label="Leer más sobre Joint Commission International"
-                                ><span lang="en">Joint Commission International</span></a
+                                ><span lang="en"
+                                    >Joint Commission International</span
+                                ></a
                             ></strong
                         > para organizaciones de salud que buscan la excelencia operativa
                         y la seguridad del paciente.
@@ -51,7 +65,11 @@ import 'leaflet/dist/leaflet.css';
             </div>
         </div>
     </section>
-    <section class="map-article" id="centros-acred" aria-labelledby="titulo-centros">
+    <section
+        class="map-article"
+        id="centros-acred"
+        aria-labelledby="titulo-centros"
+    >
         <h2 id="titulo-centros">
             Centros de Excelencia acreditados que avalan nuestra trayectoria
         </h2>
@@ -71,7 +89,7 @@ import 'leaflet/dist/leaflet.css';
                     excelencia de cada organización.
                 </p>
                 <p>
-                    Desde 1999, <strong>42 establecimientos</strong>
+                    Desde 1999, <strong>45 establecimientos</strong>
                     de salud Públicos y Privados <strong
                         >han obtenido su acreditación JCI bajo nuestra guía y
                         soporte experto</strong
@@ -83,8 +101,9 @@ import 'leaflet/dist/leaflet.css';
                 </p>
             </div>
             <div class="counter-div">
-                <span id="counter-num">42</span>
-                <span class="sr-only" aria-live="polite" id="counter-announcer"></span>
+                <span id="counter-num">45</span>
+                <span class="sr-only" aria-live="polite" id="counter-announcer"
+                ></span>
                 <p>
                     <strong
                         >+ de 40 centros acreditados por JCI con el
@@ -107,9 +126,15 @@ import 'leaflet/dist/leaflet.css';
                                 {pais.country}
                             </button>
 
-                            <ul class={`center-list ${pais.id}`} id={`center-list-${pais.id}`}>
+                            <ul
+                                class={`center-list ${pais.id}`}
+                                id={`center-list-${pais.id}`}
+                                aria-hidden="true"
+                            >
                                 {pais.centers.map((centro) => (
-                                    <li style="white-space: pre-line;">{centro}</li>
+                                    <li style="white-space: pre-line;">
+                                        {centro}
+                                    </li>
                                 ))}
                             </ul>
                         </div>
@@ -118,7 +143,12 @@ import 'leaflet/dist/leaflet.css';
             }
 
             <div class="map-container fade-in-bottom">
-                <div id="map" role="region" aria-label="Mapa interactivo de centros acreditados JCI con acompañamiento de Consultoría Salqualis"></div>
+                <div
+                    id="map"
+                    role="region"
+                    aria-label="Mapa interactivo de centros acreditados JCI con acompañamiento de Consultoría Salqualis"
+                >
+                </div>
             </div>
         </div>
     </section>
@@ -156,14 +186,16 @@ import 'leaflet/dist/leaflet.css';
 
             <li class="fade-in">
                 <div></div>
-                <p>10 hospitales en <strong>España</strong></p>
+                <p>7 hospitales en <strong>España</strong></p>
             </li>
         </ul>
     </section>
     <section class="accredit-article" aria-labelledby="titulo-transforma">
         <div class="flex-adjust">
             <div class="fade-in-left">
-                <h2 id="titulo-transforma">Transformamos Centros Sanitarios hacia la Excelencia</h2>
+                <h2 id="titulo-transforma">
+                    Transformamos Centros Sanitarios hacia la Excelencia
+                </h2>
                 <p>
                     Con el respaldo de nuestra trayectoria internacional,
                     ayudamos a organizaciones de salud en varios países a
@@ -182,16 +214,29 @@ import 'leaflet/dist/leaflet.css';
                     Los estándares JCI tienen un enfoque muy asistencial lo que
                     supone una gran ventaja respecto a otros modelos para contar
                     con la motivación de los profesionales. Cada mejora
-                    propuesta tiene repercusión directa en los pacientes , por
+                    propuesta tiene repercusión directa en los pacientes, por
                     lo que es fácil de asumir y comprender.
                 </p>
-                <Image src="/assets/doctor-evaluacion-jci.webp" alt="" aria-hidden="true" width={1100} height={733} widths={[400, 800, 1100]}
-                sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
+                <Image
+                    src="/assets/doctor-evaluacion-jci.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={1100}
+                    height={733}
+                    widths={[400, 800, 1100]}
+                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px"
+                />
             </div>
             <div class="fade-in-right">
                 <Image
-                    src="/assets/hospital-team.webp" alt="" aria-hidden="true" width={1100} height={753} widths={[400, 800, 1100]}
-                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px" />
+                    src="/assets/hospital-team.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={1100}
+                    height={753}
+                    widths={[400, 800, 1100]}
+                    sizes="(max-width: 600px) 400px, (max-width: 900px) 800px, 1100px"
+                />
 
                 <h2>¿Cuál es el papel de Salqualis?</h2>
                 <p>
@@ -220,11 +265,219 @@ import 'leaflet/dist/leaflet.css';
                 </p>
             </div>
         </div>
-        <Button text="Solicita más información" href="/contact/"/>
+        <Button text="Solicita más información" href="/contact/" />
     </section>
+    <div
+        id="news-modal"
+        class="news-modal-overlay hidden"
+        aria-hidden="true"
+        role="dialog"
+        aria-labelledby="modal-title"
+    >
+        <div class="news-modal-content">
+            <button
+                id="close-modal"
+                class="news-modal-close"
+                aria-label="Cerrar noticia">&times;</button
+            >
+
+            <h3 id="modal-title">
+                <Image
+                    class="verified"
+                    src="/assets/icon/verified.svg"
+                    alt=""
+                    aria-hidden="true"
+                    width="30"
+                    height="30"
+                /><span
+                    >¡Nueva acreditación Joint Commission International!</span
+                >
+            </h3>
+            <p class="news-intro">
+                Nos enorgullece anunciar que <strong
+                    >tres grandes centros</strong
+                >
+                hospitalarios de referencia han alcanzado con éxito su nueva acreditación
+                JCI bajo el acompañamiento estratégico de <strong
+                    >Consultoría Salqualis</strong
+                >:
+            </p>
+            <ul class="news-list">
+                <li>
+                    <Image
+                        src="/assets/icon/hospital.svg"
+                        alt=""
+                        aria-hidden="true"
+                        width="30"
+                        height="30"
+                    />
+                    <div>
+                        <h4>
+                            <strong>
+                                Hospital General Universitario de Villalba</strong
+                            >
+                        </h4>
+                        <p>Comunidad de Madrid</p>
+                    </div>
+                </li>
+                <li>
+                    <Image
+                        src="/assets/icon/hospital.svg"
+                        alt=""
+                        aria-hidden="true"
+                        width="30"
+                        height="30"
+                    />
+                    <div>
+                        <h4>
+                            <strong>
+                                Hospital Universitario Rey Juan Carlos de
+                                Móstoles</strong
+                            >
+                        </h4>
+                        <p>Comunidad de Madrid</p>
+                    </div>
+                </li>
+                <li>
+                    <Image
+                        src="/assets/icon/hospital.svg"
+                        alt=""
+                        aria-hidden="true"
+                        width="30"
+                        height="30"
+                    />
+                    <div>
+                        <h4>
+                            <strong>
+                                Hospital Universitari General de Catalunya</strong
+                            >
+                        </h4>
+                        <p>Sant Cugat del Vallès. Barcelona</p>
+                    </div>
+                </li>
+            </ul>
+
+            <p class="news-footer">
+                ¡Enhorabuena a todo el equipo de profesionales por su
+                inquebrantable compromiso con la calidad y la seguridad del
+                paciente!
+            </p>
+        </div>
+    </div>
 </Layout>
 
 <style>
+    #news-modal {
+        position: absolute;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        right: 0;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        bottom: 0;
+        background-color: rgb(0 0 0 / 34%);
+        backdrop-filter: blur(8px);
+        p {
+            margin: 0;
+        }
+        .news-modal-content {
+            background-image: linear-gradient(10deg, #ddcaa5, #b47c46);
+            background-position: top;
+            background-size: 100% 15px;
+            background-repeat: no-repeat;
+            position: relative;
+            background-color: white;
+            max-width: 850px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 95%;
+            font-size: 16px;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            .news-intro {
+                max-width: 90%;
+            }
+
+            .news-list {
+                gap: 8px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .news-list li {
+                border: 1px solid #d4e1e2;
+                border-radius: 15px;
+                background-color: #eef7f5;
+                padding: 5px 20px;
+                color: #01343d;
+                justify-content: flex-start;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                text-align: justify;
+                box-sizing: border-box;
+                width: 100%;
+                &:hover {
+                    transform: scale(1.01);
+                    transition: all 0.2s ease;
+                    opacity: 0.9;
+                }
+                img {
+                    width: 25px;
+                    height: auto;
+                    align-self: baseline;
+                }
+                h4 {
+                    margin: 0;
+                    text-align: left;
+                }
+                p {
+                    font-weight: 500;
+                    margin: 0;
+                    opacity: 0.7;
+                    font-size: 14px;
+                }
+            }
+
+            #close-modal {
+                position: absolute;
+                right: 25px;
+                top: 25px;
+                border: none;
+                background-color: transparent;
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            #modal-title {
+                text-shadow: 2px 2px 10px #b2b2b2;
+                display: flex;
+                max-width: 85%;
+                font-variant: small-caps;
+                width: 80%;
+            }
+
+            .news-footer {
+                font-size: 14px;
+            }
+
+            .verified {
+                display: none;
+            }
+        }
+    }
+
+    #news-modal.hidden,
+    #news-modal[hidden] {
+        display: none;
+    }
+
     .jci-article {
         position: relative;
         font-weight: 400;
@@ -344,7 +597,7 @@ import 'leaflet/dist/leaflet.css';
             text-align: left;
             font-family: var(--primary-font);
             font-size: inherit;
-            color:black;
+            color: black;
 
             &:hover {
                 background: var(--secondary-color);
@@ -391,7 +644,7 @@ import 'leaflet/dist/leaflet.css';
 
             .leaflet-container {
                 font-family: var(--primary-font);
-                .leaflet-popup-content{
+                .leaflet-popup-content {
                     justify-items: center;
                 }
                 .map__hospLink {
@@ -521,6 +774,34 @@ import 'leaflet/dist/leaflet.css';
     }
 
     @media (min-width: 768px) {
+        #news-modal {
+            .news-modal-content {
+                padding: 30px;
+                width: 80%;
+                font-size: 20px;
+                .news-intro {
+                    margin-bottom: 15px;
+                    font-size: 18px;
+                }
+                .news-list {
+                    gap: 20px;
+                    li {
+                        padding: 10px 30px;
+                    }
+                }
+                #modal-title {
+                    width: auto;
+                }
+                .news-footer {
+                    border-top: 2px solid #d4e1e2;
+                    padding-top: 16px;
+                    margin-top: 10px;
+                    width: 75%;
+                    font-size: 16px;
+                }
+            }
+        }
+
         .jci-article .flex-adjust {
             flex-direction: column;
 
@@ -555,6 +836,17 @@ import 'leaflet/dist/leaflet.css';
     }
 
     @media (min-width: 992px) {
+        #news-modal {
+            .news-modal-content {
+                .verified {
+                    display: flex;
+                    position: absolute;
+                    width: 50px;
+                    height: 50px;
+                }
+            }
+        }
+
         .jci-article .flex-adjust {
             flex-direction: row;
 
@@ -582,7 +874,7 @@ import 'leaflet/dist/leaflet.css';
         .jci-article .flex-adjust {
             width: 100%;
             gap: 0;
-            max-width:1920px;
+            max-width: 1920px;
 
             .img-container {
                 padding-left: 0 !important;
@@ -594,7 +886,7 @@ import 'leaflet/dist/leaflet.css';
 
                 > div img {
                     left: 70px;
-                    top:60px !important;
+                    top: 60px !important;
                 }
             }
 
@@ -607,14 +899,13 @@ import 'leaflet/dist/leaflet.css';
             }
         }
     }
-
 </style>
 <script src="../scripts/map.js?v=1.0"></script>
 <script>
     document.addEventListener("astro:page-load", () => {
         //Counter
         const elContador = document.getElementById("counter-num");
-        const objetivo = 42;
+        const objetivo = 45;
         let actual = 0;
         let retrasoInicial = 350;
         let retraso = retrasoInicial;
@@ -657,27 +948,73 @@ import 'leaflet/dist/leaflet.css';
         }
 
         //acordeon centros acreditados
-        const ACCORDION_SPEED = 0.5
+        const ACCORDION_SPEED = 0.5;
 
-        document.querySelectorAll<HTMLButtonElement>(".country-label").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const list = document.getElementById(btn.getAttribute("aria-controls") || "") as HTMLElement | null;
-                if (!list) return;
-                const isOpen = btn.getAttribute("aria-expanded") === "true";
-                const height = list.scrollHeight;
-                const duration = Math.max(height / ACCORDION_SPEED, 150);
+        document
+            .querySelectorAll<HTMLButtonElement>(".country-label")
+            .forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const list = document.getElementById(
+                        btn.getAttribute("aria-controls") || "",
+                    ) as HTMLElement | null;
+                    if (!list) return;
+                    const isOpen = btn.getAttribute("aria-expanded") === "true";
+                    const height = list.scrollHeight;
+                    console.log(height)
+                    const duration = Math.max(height / ACCORDION_SPEED, 150);
 
-                list.style.transition = `max-height ${duration}ms ease-out`;
+                    list.style.transition = `max-height ${duration}ms ease-out`;
 
-                if (isOpen) {
-                    list.style.maxHeight = "0";
-                    btn.setAttribute("aria-expanded", "false");
-                } else {
-                    list.style.maxHeight = height + "px";
-                    btn.setAttribute("aria-expanded", "true");
-                }
+                    if (isOpen) {
+                        list.style.maxHeight = "0";
+                        btn.setAttribute("aria-expanded", "false");
+                        list.setAttribute("aria-hidden", "true");
+                        list.setAttribute("inert", "");
+                    } else {
+                        list.style.maxHeight = height + "px";
+                        btn.setAttribute("aria-expanded", "true");
+                        list.setAttribute("aria-hidden", "false");
+                        list.removeAttribute("inert");
+                    }
+                });
             });
-        });
     });
+
+    const closeModalBtn = document.getElementById("close-modal");
+    const newsModal = document.getElementById("news-modal");
+    const ALREADY_SEEN = "salqualis_news_modal_seen";
+    const body = document.body;
+
+    let seen = false;
+    try {
+        seen = localStorage.getItem(ALREADY_SEEN) === "true";
+    } catch {
+        seen = false;
+    }
+
+    function closeModal() {
+        closeModalBtn?.blur();
+
+        newsModal?.classList.add("hidden");
+        newsModal?.setAttribute("aria-hidden", "true");
+        body.style.overflow = "auto";
+        try {
+            localStorage.setItem(ALREADY_SEEN, "true");
+        } catch {
+            // localStorage no disponible: el popup se volverá a mostrar en la próxima visita
+        }
+    }
+
+    if (seen) {
+        newsModal?.classList.add("hidden");
+        newsModal?.setAttribute("aria-hidden", "true");
+        body.style.overflow = "auto";
+    } else {
+        newsModal?.classList.remove("hidden");
+        newsModal?.setAttribute("aria-hidden", "false");
+        body.style.overflow = "hidden";
+    }
+
+    closeModalBtn?.addEventListener("click", () => closeModal());
 </script>
 <script src="../scripts/animations.js?v=1.0"></script>

@@ -28,6 +28,27 @@ document.addEventListener('astro:page-load', () => {
 
         const hospitales = [
             // --- ESPAÑA ---
+            {
+                nombre: "Hospital General Universitario de Villalba",
+                ubicacion: [40.6318534, -4.0044558],
+                pais: "España",
+                ciudad: "Collado Villalba (Madrid)",
+                url: "https://www.hgvillalba.es/"
+            },
+            {
+                nombre: "Hospital Universitario Rey Juan Carlos",
+                ubicacion: [40.3429314, -3.8821943],
+                pais: "España",
+                ciudad: "Móstoles (Madrid)",
+                url: "https://www.hospitalreyjuancarlos.es/"
+            },
+            {
+                nombre: "Hospital Universitari General de Catalunya (Grupo Quirónsalud)",
+                ubicacion: [41.4735233, 2.0560706],
+                pais: "España",
+                ciudad: "Sant Cugat del Vallès (Barcelona)",
+                url: "https://www.hgc.es/"
+            },
             { nombre: "Hospital General Universitario Gregorio Marañón", ubicacion: [40.4192, -3.6716], pais: "España", ciudad: "Madrid", url: "https://www.comunidad.madrid/hospital/gregoriomaranon/" },
             {
                 nombre: "Hospital Universitario de Cruces",
@@ -185,17 +206,24 @@ document.addEventListener('astro:page-load', () => {
                 ciudad: "Bogotá",
                 url: "https://clinicareinasofia.com/"
             },
-            // --- CHILE ---
             { nombre: "Hospital Padre Hurtado (Domicilio)", ubicacion: [-33.5414, -70.6277], pais: "Chile", ciudad: "Santiago", url: "https://www.hph.cl/" }
         ];
 
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
         hospitales.forEach(hosp => {
+            const nombreSeguro = escapeHtml(hosp.nombre);
+            const urlSegura = hosp.url ? escapeHtml(hosp.url) : '';
             L.marker(hosp.ubicacion)
                 .addTo(map)
                 .bindPopup(`
-                <p class="map__nombreHosp"><strong>${hosp.nombre}</strong></p>
-                ${hosp.url
-                        ? `<a class="map__hospLink" href="${hosp.url}" target="_blank" rel="noopener noreferrer" aria-label="Visitar sitio web (se abre en nueva ventana)">Visitar sitio web</a>`
+                <p class="map__nombreHosp"><strong>${nombreSeguro}</strong></p>
+                ${urlSegura
+                        ? `<a class="map__hospLink" href="${urlSegura}" target="_blank" rel="noopener noreferrer" aria-label="Visitar sitio web (se abre en nueva ventana)">Visitar sitio web</a>`
                         : ''
                     }
             `);
