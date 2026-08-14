@@ -214,8 +214,8 @@ import "leaflet/dist/leaflet.css";
                     Los estándares JCI tienen un enfoque muy asistencial lo que
                     supone una gran ventaja respecto a otros modelos para contar
                     con la motivación de los profesionales. Cada mejora
-                    propuesta tiene repercusión directa en los pacientes, por
-                    lo que es fácil de asumir y comprender.
+                    propuesta tiene repercusión directa en los pacientes, por lo
+                    que es fácil de asumir y comprender.
                 </p>
                 <Image
                     src="/assets/doctor-evaluacion-jci.webp"
@@ -453,6 +453,7 @@ import "leaflet/dist/leaflet.css";
                 background-color: transparent;
                 font-size: 20px;
                 cursor: pointer;
+                color: black;
             }
 
             #modal-title {
@@ -960,7 +961,7 @@ import "leaflet/dist/leaflet.css";
                     if (!list) return;
                     const isOpen = btn.getAttribute("aria-expanded") === "true";
                     const height = list.scrollHeight;
-                    console.log(height)
+                    console.log(height);
                     const duration = Math.max(height / ACCORDION_SPEED, 150);
 
                     list.style.transition = `max-height ${duration}ms ease-out`;
