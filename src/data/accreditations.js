@@ -34,6 +34,8 @@ export const paisesAcred = [
       "Clinica Emby. Clínica de reproducción asistida. Oviedo. Asturias",
       "Centro de salud. Oñati. Osakidetza. Guipúzcoa",
       "Centro de salud el Llano. SESPA. Asturias",
+      "Residencia Geriátrica Montsacopa. GAAVOL, Olot. Girona",
+      "Centro Residencial Alameda. Sanitas Mayores. Madrid",
       "Servicio de atención a domicilio Hospital Gregorio Marañón. SERMAS. Madrid",
       "Grupo Quirón: Acreditación Enterprises",
       "Grupo Vithas: Acreditación Enterprises"

@@ -118,6 +118,20 @@ document.addEventListener('astro:page-load', () => {
                 ciudad: "Benidorm",
                 url: "https://www.hcbhospitales.com/"
             },
+            {
+                nombre: "Residencia Geriátrica Montsacopa",
+                ubicacion: [42.1812057, 2.4885499],
+                pais: "España",
+                ciudad: "Olot (Girona)",
+                url: "https://fahsjo.cat/residencies/residencia-montsacopa/"
+            },
+            {
+                nombre: "Centro Residencial Alameda",
+                ubicacion: [40.4595261, -3.5872583],
+                pais: "España",
+                ciudad: "Madrid",
+                url: "https://www.sanitas.es/mayores/nuestros-centros/residencia-de-mayores-alameda"
+            },
             { nombre: "Hospital Universitario IMQ Zorrotzaurre", ubicacion: [43.2725, -2.9497], pais: "España", ciudad: "Bilbao", url: "https://www.imq.es/" },
             { nombre: "Clínica Universidad de Navarra (Pamplona)", ubicacion: [42.8066, -1.6616], pais: "España", ciudad: "Pamplona", url: "https://www.cun.es/sedes/sede-pamplona" },
             { nombre: "Clínica Universidad de Navarra (Madrid)", ubicacion: [40.4447, -3.6267], pais: "España", ciudad: "Madrid", url: "https://www.cun.es/sedes/sede-madrid" },
