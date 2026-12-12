@@ -118,7 +118,7 @@ import "leaflet/dist/leaflet.css";
                 Despliega un país para ver sus centros. El mapa se centrará en
                 él.
             </p>
-            <ul class="country-list">
+            <ul class="country-list" role="list">
                 {
                     paisesAcred.map((pais) => (
                         <li>
@@ -130,7 +130,7 @@ import "leaflet/dist/leaflet.css";
                                 data-zoom={pais.vista.zoom}
                             >
                                 <summary>
-                                    <h3 class="country-name">{pais.country}</h3>
+                                    <span class="country-name">{pais.country}</span>
                                     <span class="country-count">
                                         {pais.centers.length}{" "}
                                         {pais.centers.length === 1
@@ -156,7 +156,7 @@ import "leaflet/dist/leaflet.css";
                                     </svg>
                                 </summary>
 
-                                <ul class="center-grid">
+                                <ul class="center-grid" role="list">
                                     {pais.centers.map((centro) => (
                                         <li>
                                             <span class="center-name">
@@ -689,6 +689,7 @@ import "leaflet/dist/leaflet.css";
 
             .country-name {
                 margin: 0;
+                font-family: var(--primary-hightlight);
                 font-size: 1.15rem;
                 font-weight: 600;
                 color: inherit;
