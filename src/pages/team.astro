@@ -102,10 +102,25 @@ import { team } from "../data/team.js";
                         >
                             <div class="full-info">
                                 <button
+                                    type="button"
                                     class="close-btn"
-                                    aria-label="Cerrar ventana"
+                                    aria-label={`Cerrar información de ${member.name}`}
                                 >
-                                    x
+                                    <svg
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                    >
+                                        <path
+                                            d="M6 6l12 12M18 6L6 18"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2.5"
+                                            stroke-linecap="round"
+                                        />
+                                    </svg>
                                 </button>
                                 <div class="member-main-info">
                                     <div class="img-container">
@@ -383,21 +398,59 @@ import { team } from "../data/team.js";
                 }
 
                 .close-btn {
-                    display: flex;
+                    display: inline-flex;
                     justify-content: center;
                     align-items: center;
-                    border-radius: 50px;
+                    flex-shrink: 0;
                     position: sticky;
-                    background-color: var(--secondary-color);
-                    min-width: 45px;
-                    min-height: 45px;
-                    width: 30px;
-                    height: 30px;
                     left: 8px;
                     top: 8px;
-                    color: black;
+                    z-index: 2;
+                    width: 44px;
+                    height: 44px;
+                    padding: 0;
+                    border: none;
+                    border-radius: 50%;
+                    background-color: var(--secondary-color);
+                    box-shadow: 1px 1px 4px #b4b4b4;
+                    color: #000;
+                    cursor: pointer;
+                    transition:
+                        background-color 0.2s ease,
+                        transform 0.2s ease;
+
+                    svg {
+                        transition: transform 0.2s ease;
+                    }
+
                     &:hover {
-                        opacity: 0.8;
+                        background-color: #8aadb8;
+
+                        svg {
+                            transform: rotate(90deg);
+                        }
+                    }
+
+                    &:active {
+                        transform: scale(0.95);
+                    }
+
+                    &:focus-visible {
+                        outline: none;
+                        box-shadow:
+                            0 0 0 2px #fff,
+                            0 0 0 4px var(--color-dark);
+                    }
+
+                    @media (prefers-reduced-motion: reduce) {
+                        &,
+                        svg {
+                            transition: none;
+                        }
+
+                        &:hover svg {
+                            transform: none;
+                        }
                     }
                 }
             }
@@ -405,14 +458,11 @@ import { team } from "../data/team.js";
             &.active {
                 display: flex;
                 width: 100%;
-                /* height:100vh;
-        height: 100dvh; */
                 top: 0;
                 bottom: 0;
                 left: 0;
                 background-color: #00000080;
                 align-items: center;
-                /* margin-top:80px; */
                 z-index: 100;
                 opacity: 1;
                 visibility: visible;
@@ -525,9 +575,14 @@ import { team } from "../data/team.js";
                     .close-btn {
                         position: absolute;
                         left: 15px;
-                        top: 10px;
-                        cursor: pointer;
-                        background-color: white;
+                        top: 12px;
+                        background-color: #fff;
+                        color: var(--color-dark);
+
+                        &:hover {
+                            background-color: var(--secondary-color);
+                            color: #000;
+                        }
                     }
                 }
                 &.active {
@@ -594,7 +649,7 @@ import { team } from "../data/team.js";
         const backInfo = target.closest(".full-info");
         const body = document.querySelector("body");
 
-        if (target.classList.contains("close-btn")) {
+        if (target.closest(".close-btn")) {
             const activeModal = target.closest(
                 ".modalover.active",
             ) as HTMLElement | null;

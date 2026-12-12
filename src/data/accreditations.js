@@ -1,76 +1,89 @@
+/**
+ * Centros acreditados por JCI con el acompañamiento de Consultoría Salqualis.
+ *
+ * Cada centro: { nombre, detalle?, lugar? }
+ *  - nombre:  nombre del centro (se muestra destacado)
+ *  - detalle: grupo, servicio de salud o tipo de centro (opcional)
+ *  - lugar:   ciudad / provincia (opcional)
+ *
+ * enterprise: grupos con acreditación JCI "Enterprise" (no cuentan como centro).
+ * vista: centro y zoom del mapa al desplegar el país.
+ */
 export const paisesAcred = [
   {
     id: "spain",
-    country: "ESPAÑA",
+    country: "España",
+    vista: { lat: 40.0, lng: -3.7, zoom: 5 },
     centers: [
-      "Hospital Universitario Gregorio Marañón. Hospital Materno-infantil. SERMAS. Madrid",
-      "Hospital General Universitario de Villalba. Comunidad de Madrid",
-      "Hospital Universitario Rey Juan Carlos de Móstoles. Comunidad de Madrid",
-      "Hospital Universitario General de Cataluña. Grupo Quirón Salud. San Cugat del Vallés. Barcelona",
-      "Hospital Universitario de Cruces. Baracaldo. Osakidetza. Vizcaya.",
-      "Hospital del Alto Deba en Mondragón, Osakidetza. Guipuzcoa.",
-      "Hospital Universitario Costa del Sol. Marbella. SAS. Málaga.",
-      "Clínica Universitaria Fundación Jiménez Diaz. Grupo Quirón. Madrid",
-      "Hospital Universitario Quirón Pozuelo de Alarcón en Madrid",
-      "Hospital Clínica Dexeus Quirón en Barcelona",
-      "Hospital Quirón Córdoba",
-      "Hospital Teknon Quirón. Barcelona",
-      "Hospital Quirón Barcelona",
-      "Hospital Quirón Torrevieja. Alicante",
-      "Hospital Universitario Quirón La Luz. Madrid",
-      "Hospital La Zarzuela. BUPA-SANITAS. Madrid",
-      "Hospital La Moraleja. BUPA-SANITAS. Madrid",
-      "Hospital CIMA. BUPA-SANITAS Barcelona",
-      "Hospital Nuestra Señora del Mar. BUPA-SANITAS Madrid",
-      "Hospital Vithas XANIT Internacional Benalmádena. Málaga",
-      "Hospital Vithas Almeria",
-      "Hospital Vithas Granada",
-      "Hospital Vithas Nuestra Señora de América. Madrid",
-      "Hospital Zorrotzaurre en Bilbao. Vizcaya.",
-      "Hospital Clínica Benidorm. Alicante",
-      "Clínica Universitaria de Navarra. Pamplona",
-      "Clínica Universitaria de Navarra. Madrid",
-      "Clínica Servidigest. Barcelona",
-      "Clinica Emby. Clínica de reproducción asistida. Oviedo. Asturias",
-      "Centro de salud. Oñati. Osakidetza. Guipúzcoa",
-      "Centro de salud el Llano. SESPA. Asturias",
-      "Residencia Geriátrica Montsacopa. GAAVOL, Olot. Girona",
-      "Centro Residencial Alameda. Sanitas Mayores. Madrid",
-      "Servicio de atención a domicilio Hospital Gregorio Marañón. SERMAS. Madrid",
-      "Grupo Quirón: Acreditación Enterprises",
-      "Grupo Vithas: Acreditación Enterprises"
-    ]
+      { nombre: "Hospital Universitario Gregorio Marañón. Hospital Materno-infantil", detalle: "SERMAS", lugar: "Madrid" },
+      { nombre: "Hospital General Universitario de Villalba", lugar: "Comunidad de Madrid" },
+      { nombre: "Hospital Universitario Rey Juan Carlos de Móstoles", lugar: "Comunidad de Madrid" },
+      { nombre: "Hospital Universitario General de Cataluña", detalle: "Grupo Quirón Salud", lugar: "San Cugat del Vallés, Barcelona" },
+      { nombre: "Hospital Universitario de Cruces", detalle: "Osakidetza", lugar: "Baracaldo, Vizcaya" },
+      { nombre: "Hospital del Alto Deba", detalle: "Osakidetza", lugar: "Mondragón, Guipúzcoa" },
+      { nombre: "Hospital Universitario Costa del Sol", detalle: "SAS", lugar: "Marbella, Málaga" },
+      { nombre: "Clínica Universitaria Fundación Jiménez Díaz", detalle: "Grupo Quirón", lugar: "Madrid" },
+      { nombre: "Hospital Universitario Quirón Pozuelo de Alarcón", lugar: "Madrid" },
+      { nombre: "Hospital Clínica Dexeus Quirón", lugar: "Barcelona" },
+      { nombre: "Hospital Quirón Córdoba", lugar: "Córdoba" },
+      { nombre: "Hospital Teknon Quirón", lugar: "Barcelona" },
+      { nombre: "Hospital Quirón Barcelona", lugar: "Barcelona" },
+      { nombre: "Hospital Quirón Torrevieja", lugar: "Alicante" },
+      { nombre: "Hospital Universitario Quirón La Luz", lugar: "Madrid" },
+      { nombre: "Hospital La Zarzuela", detalle: "BUPA-Sanitas", lugar: "Madrid" },
+      { nombre: "Hospital La Moraleja", detalle: "BUPA-Sanitas", lugar: "Madrid" },
+      { nombre: "Hospital CIMA", detalle: "BUPA-Sanitas", lugar: "Barcelona" },
+      { nombre: "Hospital Nuestra Señora del Mar", detalle: "BUPA-Sanitas", lugar: "Madrid" },
+      { nombre: "Hospital Vithas Xanit Internacional", lugar: "Benalmádena, Málaga" },
+      { nombre: "Hospital Vithas Almería", lugar: "Almería" },
+      { nombre: "Hospital Vithas Granada", lugar: "Granada" },
+      { nombre: "Hospital Vithas Nuestra Señora de América", lugar: "Madrid" },
+      { nombre: "Hospital Zorrotzaurre", lugar: "Bilbao, Vizcaya" },
+      { nombre: "Hospital Clínica Benidorm", lugar: "Alicante" },
+      { nombre: "Clínica Universitaria de Navarra", lugar: "Pamplona" },
+      { nombre: "Clínica Universitaria de Navarra", lugar: "Madrid" },
+      { nombre: "Clínica Servidigest", lugar: "Barcelona" },
+      { nombre: "Clínica Emby", detalle: "Clínica de reproducción asistida", lugar: "Oviedo, Asturias" },
+      { nombre: "Centro de Salud Oñati", detalle: "Osakidetza", lugar: "Guipúzcoa" },
+      { nombre: "Centro de Salud El Llano", detalle: "SESPA", lugar: "Asturias" },
+      { nombre: "Residencia Geriátrica Montsacopa", detalle: "GAAVOL", lugar: "Olot, Girona" },
+      { nombre: "Centro Residencial Alameda", detalle: "Sanitas Mayores", lugar: "Madrid" },
+      { nombre: "Servicio de atención a domicilio Hospital Gregorio Marañón", detalle: "SERMAS", lugar: "Madrid" }
+    ],
+    enterprise: ["Grupo Quirón", "Grupo Vithas"]
   },
   {
     id: "peru",
-    country: "PERÚ",
+    country: "Perú",
+    vista: { lat: -12.08, lng: -77.02, zoom: 10 },
     centers: [
-      "Hospital Alberto Barton. Grupo Ibt. El Callao.",
-      "Hospital Guillermo Kaelin. Villa María del Triunfo. Grupo Ibt. Lima",
-      "Clínica San Pablo Surco. Grupo San Pablo. Lima",
-      "Clínica Jesús del Norte. Grupo San Pablo. Lima",
-      "Clínica San Gabriel. Grupo San Pablo. Lima",
-      "Clínica Ricardo Palma. Lima",
-      "Policlínico Alberto Barton. Grupo Ibt. El Callao.",
-      "Policlínico Guillermo Kaelin. Villa María del Triunfo. Grupo Ibt. Lima",
-      "Servicios de atención a domicilio de Grupo Ibt"
+      { nombre: "Hospital Alberto Barton", detalle: "Grupo Ibt", lugar: "El Callao" },
+      { nombre: "Hospital Guillermo Kaelin", detalle: "Grupo Ibt", lugar: "Villa María del Triunfo, Lima" },
+      { nombre: "Clínica San Pablo Surco", detalle: "Grupo San Pablo", lugar: "Lima" },
+      { nombre: "Clínica Jesús del Norte", detalle: "Grupo San Pablo", lugar: "Lima" },
+      { nombre: "Clínica San Gabriel", detalle: "Grupo San Pablo", lugar: "Lima" },
+      { nombre: "Clínica Ricardo Palma", lugar: "Lima" },
+      { nombre: "Policlínico Alberto Barton", detalle: "Grupo Ibt", lugar: "El Callao" },
+      { nombre: "Policlínico Guillermo Kaelin", detalle: "Grupo Ibt", lugar: "Villa María del Triunfo, Lima" },
+      { nombre: "Servicios de atención a domicilio", detalle: "Grupo Ibt" }
     ]
   },
   {
     id: "colombia",
-    country: "COLOMBIA",
+    country: "Colombia",
+    vista: { lat: 4.71, lng: -74.05, zoom: 11 },
     centers: [
-      `Grupo Colsanitas, Keralty Bogotá con tres centros: 
-      - Clínica Reina Sofía
-      - Clínica Pediátrica Colsanitas
-      - Centro ambulatorio Colsanitas`
+      { nombre: "Clínica Reina Sofía", detalle: "Grupo Colsanitas, Keralty", lugar: "Bogotá" },
+      { nombre: "Clínica Pediátrica Colsanitas", detalle: "Grupo Colsanitas, Keralty", lugar: "Bogotá" },
+      { nombre: "Centro ambulatorio Colsanitas", detalle: "Grupo Colsanitas, Keralty", lugar: "Bogotá" }
     ]
   },
   {
     id: "chile",
-    country: "CHILE",
+    country: "Chile",
+    vista: { lat: -33.54, lng: -70.63, zoom: 11 },
     centers: [
-      "Servicio de atención a domicilio Hospital Padre Hurtado. Servicio de Salud Sur Oriente. Santiago de Chile"
+      { nombre: "Servicio de atención a domicilio Hospital Padre Hurtado", detalle: "Servicio de Salud Sur Oriente", lugar: "Santiago de Chile" }
     ]
   }
 ];

@@ -106,41 +106,90 @@ import "leaflet/dist/leaflet.css";
                 ></span>
                 <p>
                     <strong
-                        >+ de 45 centros acreditados por JCI con el
-                        acompañamiento de Consultoría Salqualis</strong
+                        >Centros acreditados por JCI con el acompañamiento de
+                        Consultoría Salqualis</strong
                     >
                 </p>
             </div>
         </div>
 
-        <div style="width:100%">
-            {
-                paisesAcred.map((pais) => (
-                    <div class="accreditation-container">
-                        <div class="country-group">
-                            <button
-                                class="country-label fade-in-bottom"
-                                aria-expanded="false"
-                                aria-controls={`center-list-${pais.id}`}
+        <div class="accreditations">
+            <p class="country-hint">
+                Despliega un país para ver sus centros. El mapa se centrará en
+                él.
+            </p>
+            <ul class="country-list">
+                {
+                    paisesAcred.map((pais) => (
+                        <li>
+                            <details
+                                class="country"
+                                name="paises-acreditados"
+                                data-lat={pais.vista.lat}
+                                data-lng={pais.vista.lng}
+                                data-zoom={pais.vista.zoom}
                             >
-                                {pais.country}
-                            </button>
+                                <summary>
+                                    <h3 class="country-name">{pais.country}</h3>
+                                    <span class="country-count">
+                                        {pais.centers.length}{" "}
+                                        {pais.centers.length === 1
+                                            ? "centro"
+                                            : "centros"}
+                                    </span>
+                                    <svg
+                                        class="country-chevron"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                        viewBox="0 0 24 24"
+                                        width="20"
+                                        height="20"
+                                    >
+                                        <path
+                                            d="M6 9l6 6 6-6"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+                                </summary>
 
-                            <ul
-                                class={`center-list ${pais.id}`}
-                                id={`center-list-${pais.id}`}
-                                aria-hidden="true"
-                            >
-                                {pais.centers.map((centro) => (
-                                    <li style="white-space: pre-line;">
-                                        {centro}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                ))
-            }
+                                <ul class="center-grid">
+                                    {pais.centers.map((centro) => (
+                                        <li>
+                                            <span class="center-name">
+                                                {centro.nombre}
+                                            </span>
+                                            {(centro.detalle || centro.lugar) && (
+                                                <span class="center-meta">
+                                                    {centro.lugar &&
+                                                    centro.detalle
+                                                        ? `${centro.lugar} (${centro.detalle})`
+                                                        : centro.lugar ||
+                                                          centro.detalle}
+                                                </span>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                {pais.enterprise && (
+                                    <p class="country-note">
+                                        <strong>
+                                            Acreditación{" "}
+                                            <span lang="en">Enterprise</span>{" "}
+                                            de grupo:
+                                        </strong>{" "}
+                                        {pais.enterprise.join(" y ")}
+                                    </p>
+                                )}
+                            </details>
+                        </li>
+                    ))
+                }
+            </ul>
 
             <div class="map-container fade-in-bottom">
                 <div
@@ -552,6 +601,8 @@ import "leaflet/dist/leaflet.css";
     }
 
     .map-article {
+        overflow: clip;
+
         > * {
             max-width: var(--max-width-main);
         }
@@ -586,48 +637,165 @@ import "leaflet/dist/leaflet.css";
             }
         }
 
-        .country-label {
-            display: block;
-            cursor: pointer;
-            padding: 12px;
-            background: var(--primary-color);
-            border: 1px solid var(--color-dark);
-            font-weight: bold;
-            margin-top: 8px;
+        .accreditations {
             width: 100%;
-            text-align: left;
-            font-family: var(--primary-font);
-            font-size: inherit;
-            color: black;
+        }
 
-            &:hover {
-                background: var(--secondary-color);
-                transition: background 0.3s;
+        .country-hint {
+            margin: 0 0 12px;
+            font-size: 0.95rem;
+            color: #3d4f59;
+        }
+
+        .country-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .country {
+            border-radius: 10px;
+            background-color: #fff;
+            border: 1px solid var(--primary-color);
+
+            > summary {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-height: 48px;
+                padding: 10px 18px;
+                border-radius: 10px;
+                background-color: var(--primary-color);
+                color: #000;
+                cursor: pointer;
+                list-style: none;
+                transition: background-color 0.2s ease;
+
+                &::-webkit-details-marker {
+                    display: none;
+                }
+
+                &:hover {
+                    background-color: var(--secondary-color);
+                }
+
+                &:focus-visible {
+                    outline: 3px solid var(--color-dark);
+                    outline-offset: 3px;
+                }
+            }
+
+            .country-name {
+                margin: 0;
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: inherit;
+            }
+
+            .country-count {
+                margin-left: auto;
+                font-size: 0.95rem;
+                font-weight: 500;
+                color: #2d4654;
+            }
+
+            .country-chevron {
+                flex-shrink: 0;
+                transition: transform 0.25s ease;
+            }
+
+            &[open] {
+                border-color: var(--color-dark);
+
+                > summary {
+                    background-color: var(--color-dark);
+                    color: #fff;
+                    border-radius: 9px 9px 0 0;
+
+                    .country-count {
+                        color: #fff;
+                    }
+
+                    .country-chevron {
+                        transform: rotate(180deg);
+                    }
+                }
             }
         }
 
-        .center-list {
-            max-height: 0;
+        .center-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            column-gap: 24px;
+            margin: 0 0 16px;
+            padding: 8px 18px 0;
             overflow: hidden;
-            margin-left: 25px;
-            padding: 0 15px;
-            border-left: 2px solid #dee2e6;
-            margin-bottom: 0 !important;
-            list-style: none;
-            padding-left: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            transition: max-height 0.5s ease-out;
 
             li {
-                background-color: var(--primary-color);
-                padding: 10px;
-                border-radius: 8px;
-                font-weight: 500;
-                margin: 10px;
-                margin-bottom: 8px;
-                font-size: 0.95rem;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                padding: 12px 0;
+                margin-bottom: -1px;
+                border-bottom: 1px solid #e1e8e9;
+                text-align: left;
+            }
+
+            .center-name {
+                font-size: 0.9375rem;
+                font-weight: 600;
+                line-height: 1.35;
+            }
+
+            .center-meta {
+                font-size: 0.85rem;
+                color: #4a5a63;
+            }
+        }
+
+        .country-note {
+            margin: 0;
+            padding: 0 18px 18px;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .country > summary {
+            scroll-margin-top: calc(var(--header-h, 82px) + 8px);
+        }
+
+        .country[open] > summary {
+            position: sticky;
+            top: var(--header-h, 82px);
+            z-index: 2;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            @supports selector(::details-content) {
+                .country {
+                    interpolate-size: allow-keywords;
+                }
+
+                .country::details-content {
+                    block-size: 0;
+                    overflow-y: clip;
+                    transition:
+                        block-size 0.35s ease,
+                        content-visibility 0.35s allow-discrete;
+                }
+
+                .country[open]::details-content {
+                    block-size: auto;
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .country > summary,
+            .country .country-chevron {
+                transition: none;
             }
         }
 
@@ -691,8 +859,29 @@ import "leaflet/dist/leaflet.css";
                 text-align: center;
                 position: relative;
                 width: 340px;
+                transition:
+                    opacity 1.5s ease-out,
+                    transform 0.25s ease;
+
+                @media (hover: hover) {
+                    &:hover {
+                        transform: scale(1.08);
+
+                        > div {
+                            background-color: #357a7f;
+                        }
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    &,
+                    > div {
+                        transition: none;
+                    }
+                }
 
                 > div {
+                    transition: background-color 0.25s ease;
                     position: absolute;
                     top: 50%;
                     left: 50%;
@@ -721,12 +910,6 @@ import "leaflet/dist/leaflet.css";
         .map-article {
             #map {
                 width: 100%;
-            }
-
-            ul li {
-                padding: 5px;
-                font-size: 14px;
-                margin: 5px;
             }
         }
 
@@ -948,38 +1131,57 @@ import "leaflet/dist/leaflet.css";
             observer.observe(elContador);
         }
 
-        //acordeon centros acreditados
-        const ACCORDION_SPEED = 0.5;
+        setHeaderHeight();
+        const reducirMovimiento = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const paises = document.querySelectorAll<HTMLDetailsElement>(
+            "details.country",
+        );
 
-        document
-            .querySelectorAll<HTMLButtonElement>(".country-label")
-            .forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const list = document.getElementById(
-                        btn.getAttribute("aria-controls") || "",
-                    ) as HTMLElement | null;
-                    if (!list) return;
-                    const isOpen = btn.getAttribute("aria-expanded") === "true";
-                    const height = list.scrollHeight;
-                    console.log(height);
-                    const duration = Math.max(height / ACCORDION_SPEED, 150);
-
-                    list.style.transition = `max-height ${duration}ms ease-out`;
-
-                    if (isOpen) {
-                        list.style.maxHeight = "0";
-                        btn.setAttribute("aria-expanded", "false");
-                        list.setAttribute("aria-hidden", "true");
-                        list.setAttribute("inert", "");
-                    } else {
-                        list.style.maxHeight = height + "px";
-                        btn.setAttribute("aria-expanded", "true");
-                        list.setAttribute("aria-hidden", "false");
-                        list.removeAttribute("inert");
-                    }
+        // Si la barra del país queda fuera de pantalla (arriba o abajo),
+        // llevarla a la vista justo bajo la cabecera.
+        function mostrarBarra(pais: HTMLDetailsElement) {
+            const summary = pais.querySelector("summary");
+            if (!summary) return;
+            const { top } = summary.getBoundingClientRect();
+            const headerH = getHeaderHeight();
+            if (top < headerH || top > window.innerHeight - 60) {
+                summary.scrollIntoView({
+                    block: "start",
+                    behavior: reducirMovimiento ? "auto" : "smooth",
                 });
+            }
+        }
+
+        paises.forEach((pais) => {
+            // Al cerrar una lista larga (o al abrir otro país, que cierra el
+            // anterior) el contenido encoge: recolocamos la vista en la barra
+            // del país abierto, o en la del que se acaba de cerrar.
+            pais.addEventListener("toggle", () => {
+                const abierto = document.querySelector<HTMLDetailsElement>(
+                    "details.country[open]",
+                );
+                if (pais.open) return;
+                mostrarBarra(abierto ?? pais);
             });
+        });
     });
+
+    // Altura de la cabecera fija, para el sticky y el scroll del acordeón
+    function getHeaderHeight() {
+        return (
+            document.querySelector<HTMLElement>("body > header")?.offsetHeight ??
+            0
+        );
+    }
+    function setHeaderHeight() {
+        document.documentElement.style.setProperty(
+            "--header-h",
+            `${getHeaderHeight()}px`,
+        );
+    }
+    window.addEventListener("resize", setHeaderHeight);
 
     const closeModalBtn = document.getElementById("close-modal");
     const newsModal = document.getElementById("news-modal");

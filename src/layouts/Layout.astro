@@ -2,24 +2,36 @@
 import { ClientRouter } from "astro:transitions";
 
 interface Props {
-  title: string;
-  description?: string;
+    title: string;
+    description?: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://consultoriasalqualis.cl");
+const canonicalURL = new URL(
+    Astro.url.pathname,
+    Astro.site || "https://consultoriasalqualis.cl",
+);
 
-const { title,
-        description = "En Consultoría Salqualis somos especialistas en acreditación sanitaria JCI (Joint Commision International) y gestión de Calidad. Ayudamos a tu centro sanitario a lograr la excelencia operativa"
-                } = Astro.props;
+const {
+    title,
+    description = "En Consultoría Salqualis somos especialistas en acreditación sanitaria JCI (Joint Commision International) y gestión de Calidad. Ayudamos a tu centro sanitario a lograr la excelencia operativa",
+} = Astro.props;
 const siteName = "Consultoría Salqualis";
-import '../styles/base.css';
+import "../styles/base.css";
 import { Image } from "astro:assets";
+
+const ogImage = new URL(
+    "/favicon/og-image.png",
+    Astro.site || "https://consultoriasalqualis.cl",
+).href;
+const isHome = Astro.url.pathname === "/";
+const ogTitle = isHome
+    ? "Consultoría Salqualis | Expertos en Calidad y Acreditación Sanitaria JCI"
+    : `${title} | ${siteName}`;
 ---
 
 <!doctype html>
 <html lang="es">
     <head>
-
         <meta charset="UTF-8" />
         <title>
             {title} | {siteName}
@@ -33,13 +45,22 @@ import { Image } from "astro:assets";
                 "url": "https://consultoriasalqualis.cl/"
             }
         </script>
-        <meta name="description" content={description}/>
-        <meta name="apple-mobile-web-app-title" content="Consultoría Salqualis" />
+        <meta name="description" content={description} />
+        <meta
+            name="apple-mobile-web-app-title"
+            content="Consultoría Salqualis"
+        />
         <link rel="canonical" href={canonicalURL} />
         <meta name="application-name" content="Consultoría Salqualis" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="index, follow" />
-        <meta name="google-site-verification" content="AUsQW3Mc0_TQYN431lsKAHBPfNvNHhcNUEUTLrrbefQ" />
+        <meta
+            name="google-site-verification"
+            content="AUsQW3Mc0_TQYN431lsKAHBPfNvNHhcNUEUTLrrbefQ"
+        />
+        <link rel="preload" href="/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/Montserrat-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/PlayfairDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
         <slot name="header" />
 
         <!-- FAVICON -->
@@ -51,59 +72,103 @@ import { Image } from "astro:assets";
         />
         <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
         <link rel="shortcut icon" href="/favicon/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png"/>
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/favicon/apple-touch-icon.png"
+        />
         <link rel="manifest" href="/favicon/site.webmanifest" />
 
         <!-- Open Graph / LinkedIn / WhatsApp / Facebook -->
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://consultoriasalqualis.cl/"
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta
+            property="og:image:alt"
+            content="Consultoría Salqualis | Expertos en Calidad y Acreditación Sanitaria JCI"
         />
-        <meta property="og:title" content="Consultoría Salqualis | Expertos en Calidad y Acreditación Sanitaria JCI" />
-        <meta property="og:description" content="Especialistas en procesos de acreditación JCI y optimización de calidad para centros sanitarios. Logra la excelencia operativa con Salqualis."
-        />
-        <meta property="og:image" content="/favicon/og-image.png" />
         <meta property="og:site_name" content="Consultoría Salqualis" />
         <meta property="og:locale" content="es_ES" />
+
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={ogTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
 
         <ClientRouter />
     </head>
     <body>
         <header>
-            <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+            <a class="skip-link" href="#main-content">
+                Ir al contenido principal
+            </a>
             <nav class="nav-bar" aria-label="Barra principal">
                 <a
                     href="/"
                     class="logo-img-desktop"
                     aria-label="Volver a Inicio"
-                    >
-                    <Image src="/assets/logo-big.png" 
-                    alt="" aria-hidden="true"
-                        loading="eager" fetchpriority="high" width={200} height={62} /></a
                 >
+                    <Image
+                        src="/assets/logo-big.png"
+                        alt=""
+                        aria-hidden="true"
+                        loading="eager"
+                        fetchpriority="high"
+                        width={200}
+                        height={62}
+                    />
+                </a>
 
-                <a href="/" class="logo-img-mobile" aria-label="Volver a inicio"
-                    ><img
+                <a
+                    href="/"
+                    class="logo-img-mobile"
+                    aria-label="Volver a inicio"
+                >
+                    <img
                         src="/favicon/favicon.svg"
                         alt="Logo Consultoría Salqualis"
                         fetchpriority="high"
-                    /></a
+                    />
+                </a>
+                <button
+                    class="burger-btn"
+                    aria-label="Abrir menú de navegación"
+                    aria-expanded="false"
+                    aria-controls="nav-menu"
                 >
-                <button class="burger-btn" aria-label="Abrir menú de navegación"
-                        aria-expanded="false" aria-controls="nav-menu">
-                    <img src="/assets/icon/burger-menu.svg" alt="" aria-hidden="true" fetchpriority="high" />
+                    <img
+                        src="/assets/icon/burger-menu.svg"
+                        alt=""
+                        aria-hidden="true"
+                        fetchpriority="high"
+                    />
                 </button>
                 <ul id="nav-menu">
                     <li>
-                        <a class="nav-link active" href="/">Inicio</a>
+                        <a class="nav-link active" href="/">
+                            Inicio
+                        </a>
                     </li>
                     <li>
-                        <a class="nav-link" href="/services/">Servicios</a>
+                        <a class="nav-link" href="/services/">
+                            Servicios
+                        </a>
                     </li>
                     <li>
-                        <a class="nav-link" href="/team/">El Equipo</a>
+                        <a class="nav-link" href="/team/">
+                            El Equipo
+                        </a>
                     </li>
                     <li>
-                        <a class="nav-link" href="/contact/">Contacto</a>
+                        <a class="nav-link" href="/contact/">
+                            Contacto
+                        </a>
                     </li>
                 </ul>
             </nav>
@@ -115,12 +180,12 @@ import { Image } from "astro:assets";
 
         <footer>
             <div class="footer-top">
-                <a href="/" aria-label="Volver a inicio"
-                    ><img
+                <a href="/" aria-label="Volver a inicio">
+                    <img
                         src="/favicon/favicon.svg"
                         alt="Logo Consultoría Salqualis"
-                    /></a
-                >
+                    />
+                </a>
 
                 <div>
                     <nav aria-label="Enlaces del pie de página">
@@ -135,13 +200,14 @@ import { Image } from "astro:assets";
                                 <a href="/team/">Nuestro Equipo Experto</a>
                             </li>
                             <li>
-                                <a href="/services/"
-                                    >Servicios de Acreditación</a
-                                >
+                                <a href="/services/">
+                                    Servicios de Acreditación
+                                </a>
                             </li>
                             <li>
-                                <a href="/#centros-acred">Centros Acreditados</a
-                                >
+                                <a href="/#centros-acred">
+                                    Centros Acreditados
+                                </a>
                             </li>
                         </ul>
                     </nav>
@@ -150,12 +216,24 @@ import { Image } from "astro:assets";
                     <strong>Contacto:</strong>
                     <ul>
                         <li>
-                            <a href="mailto:consultoriasalqualis@gmail.com"
-                                >consultoriasalqualis@gmail.com</a
-                            >
+                            <a href="mailto:consultoriasalqualis@gmail.com">
+                                consultoriasalqualis@gmail.com
+                            </a>
                         </li>
-                        <li><a href="tel:+34672485403">+34 672 48 54 03</a></li>
+                        <li>
+                            <a href="tel:+34672485403">+34 672 48 54 03</a>
+                        </li>
                     </ul>
+                    <p class="credits">
+                        Desarrollado por:&nbsp;
+                        <a
+                            href="https://taidacarmona.com"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            taidacarmona.com
+                        </a>
+                    </p>
                 </div>
             </div>
 
@@ -166,16 +244,18 @@ import { Image } from "astro:assets";
                         excelencia operativa bajo estándares internacionales
                         JCI.
                         <br />
-                        Salqualis es una consultora independiente. Joint Commission
-                        International® y el <span lang="en">Gold Seal of Approval®</span> son marcas registradas
-                        propiedad de Joint Commission Resources, Inc.
+                        Salqualis es una consultora independiente. Joint
+                        Commission International® y el{" "}
+                        <span lang="en">Gold Seal of Approval®</span> son marcas
+                        registradas propiedad de Joint Commission Resources,
+                        Inc.
                     </p>
                 </div>
                 <p>
                     © 2026 Consultoria Salqualis SL. Todos los derechos
-                    reservados. | <a href="/privacy/">Política de Privacidad</a> |
-                    <a href="/legal/">Aviso Legal</a> | Consultoría para Acreditación
-                    de Salud en Chile y España.
+                    reservados. | <a href="/privacy/">Política de Privacidad</a>{" "}
+                    |<a href="/legal/">Aviso Legal</a> | Consultoría para
+                    Acreditación de Salud en Chile y España.
                 </p>
             </div>
         </footer>
@@ -188,7 +268,7 @@ import { Image } from "astro:assets";
                 --z-header: 1000;
             }
 
-            body>header {
+            body > header {
                 background: var(--nav-bg);
                 position: fixed;
                 top: 0;
@@ -218,7 +298,7 @@ import { Image } from "astro:assets";
                     .burger-btn {
                         display: block;
                         cursor: pointer;
-                        transition: ease .5s;
+                        transition: ease 0.5s;
                         width: 40px;
                         height: 40px;
                         background: none;
@@ -273,7 +353,7 @@ import { Image } from "astro:assets";
                 flex-direction: column;
                 align-items: center;
 
-                >* {
+                > * {
                     max-width: var(--max-width-main);
                 }
 
@@ -284,14 +364,27 @@ import { Image } from "astro:assets";
                     gap: 20px;
                     display: grid;
                     grid-template-columns: 150px 1fr;
-                    grid-template-rows: 1fr 100px;
+                    grid-template-rows: auto auto;
 
-                    a img{
-                        width:96px;
-                        height:96px;
+                    a img {
+                        width: 96px;
+                        height: 96px;
                     }
                     .contact-details {
+                        grid-column: 1 / -1;
+                        justify-self: center;
                         text-align: left;
+
+                        ul {
+                            padding: 0;
+                            align-items: flex-start;
+                        }
+
+                        .credits {
+                            margin: 25px 0 0;
+                            padding-top: 15px;
+                            border-top: 1px solid var(--border-light);
+                        }
                     }
                 }
 
@@ -313,7 +406,7 @@ import { Image } from "astro:assets";
 
                     p:nth-child(2) {
                         ul {
-                            margin-top: 0
+                            margin-top: 0;
                         }
                     }
                 }
@@ -331,11 +424,17 @@ import { Image } from "astro:assets";
                     justify-content: space-between;
                     text-align: left;
                     align-items: center;
+
+                    .contact-details {
+                        .credits {
+                            margin-top: 30px;
+                        }
+                    }
                 }
             }
 
             @media (min-width: 992px) {
-                body>header nav {
+                body > header nav {
                     height: 60px;
                     flex-direction: row;
                     justify-content: center;
@@ -346,9 +445,9 @@ import { Image } from "astro:assets";
                         position: absolute;
                         top: 9px;
                         left: -7px;
-                        img{
-                            width:200px;
-                            height:62px;
+                        img {
+                            width: 200px;
+                            height: 62px;
                         }
                     }
 
@@ -385,18 +484,26 @@ import { Image } from "astro:assets";
                 const navMenu = document.querySelector("#nav-menu");
 
                 burgerBtn?.addEventListener("click", () => {
-                    const isOpen = burgerBtn.getAttribute("aria-expanded") === "true";
+                    const isOpen =
+                        burgerBtn.getAttribute("aria-expanded") === "true";
                     burgerBtn.setAttribute("aria-expanded", String(!isOpen));
                     burgerBtn.classList.toggle("turnRound");
-                    burgerBtn.setAttribute("aria-label",
-                        isOpen ? "Abrir menú de navegación" : "Cerrar menú de navegación");
+                    burgerBtn.setAttribute(
+                        "aria-label",
+                        isOpen
+                            ? "Abrir menú de navegación"
+                            : "Cerrar menú de navegación",
+                    );
                 });
 
                 document.addEventListener("keydown", (e) => {
                     if (e.key === "Escape") {
                         burgerBtn?.setAttribute("aria-expanded", "false");
                         burgerBtn?.classList.remove("turnRound");
-                        burgerBtn?.setAttribute("aria-label", "Abrir menú de navegación");
+                        burgerBtn?.setAttribute(
+                            "aria-label",
+                            "Abrir menú de navegación",
+                        );
                     }
                 });
 
@@ -405,14 +512,16 @@ import { Image } from "astro:assets";
                     if (target.tagName === "A" && window.innerWidth < 992) {
                         burgerBtn?.setAttribute("aria-expanded", "false");
                         burgerBtn?.classList.remove("turnRound");
-                        burgerBtn?.setAttribute("aria-label", "Abrir menú de navegación");
+                        burgerBtn?.setAttribute(
+                            "aria-label",
+                            "Abrir menú de navegación",
+                        );
                     }
                 });
             });
 
             //nav-link active
             document.addEventListener("astro:page-load", () => {
-                
                 const currentPage = window.location.pathname;
                 const navLinksPath = document.querySelectorAll(".nav-link");
 

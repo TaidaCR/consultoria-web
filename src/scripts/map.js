@@ -243,5 +243,37 @@ document.addEventListener('astro:page-load', () => {
             `);
         });
 
+        // Al desplegar un país en el acordeón, centrar el mapa en él.
+        // Al cerrar todos, volver a la vista general.
+        const vistaInicial = { centro: map.getCenter(), zoom: map.getZoom() };
+        const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function moverMapa(centro, nuevoZoom) {
+            if (reducirMovimiento) {
+                map.setView(centro, nuevoZoom, { animate: false });
+            } else {
+                map.flyTo(centro, nuevoZoom, { duration: 1.2 });
+            }
+        }
+
+        document.querySelectorAll('details.country[data-lat]').forEach((pais) => {
+            pais.addEventListener('toggle', () => {
+                // El evento toggle es asíncrono: al ejecutarse, el estado del
+                // grupo exclusivo (atributo name) ya es el definitivo.
+                const abierto = document.querySelector('details.country[open]');
+                if (!abierto) {
+                    moverMapa(vistaInicial.centro, vistaInicial.zoom);
+                    return;
+                }
+                if (abierto !== pais) return;
+
+                const lat = parseFloat(pais.dataset.lat);
+                const lng = parseFloat(pais.dataset.lng);
+                let zoomPais = parseInt(pais.dataset.zoom, 10);
+                if (window.innerWidth < 768) zoomPais -= 1;
+                moverMapa([lat, lng], zoomPais);
+            });
+        });
+
     }
 })
